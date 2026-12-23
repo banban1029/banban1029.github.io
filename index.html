@@ -43,7 +43,7 @@
                 "name": "田原 万丈 (Banjou Tahara)",
                 "isPartOf": { "@id": "https://banban1029.github.io/#website" },
                 "inLanguage": "ja",
-                "dateModified": "2026-12-17T00:00:00+09:00",
+                "dateModified": "2026-12-23T00:00:00+09:00",
                 "mainEntity": { "@id": "https://banban1029.github.io/#person" }
             },
             {
@@ -1002,6 +1002,107 @@
         <hr>
 
         <h1 id="projects">Projects</h1>
+        <section>
+            <div class="project">
+                <h2>ロボット制御研究：世界モデルを用いた実世界ロボット制御</h2>
+                <h3>株式会社松尾研究所とソフトバンクロボティクス株式会社の共同研究，人工知能学会全国大会（JSAI2026）にて発表</h3>
+                <div class="project-details">
+                    <div class="project-media">
+                        <h4>技術動画</h4>
+
+                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ 双腕ロボットアームによる実機タスクの様子</h5>
+                        <div class="media-video" style="margin-bottom: 20px;">
+                            <video controls muted loop playsinline preload="metadata" data-autoplay
+                                poster="videos/world_model_poster.jpg" width="1280" height="720">
+                                <source src="videos/world_model.mp4" type="video/mp4">
+                                お使いのブラウザは動画再生に対応していません．
+                            </video>
+                        </div>
+
+                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ 実験環境の全景</h5>
+                        <div class="media-video" style="margin-bottom: 20px;">
+                            <video controls muted loop playsinline preload="metadata" data-autoplay
+                                poster="videos/world_model_overview_poster.jpg" width="1280" height="720">
+                                <source src="videos/world_model_overview.mp4" type="video/mp4">
+                                お使いのブラウザは動画再生に対応していません．
+                            </video>
+                        </div>
+
+                        <h4>WM-MPCのシステム構成</h4>
+                        <div class="screenshots" style="display: block;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/worldmodel/wmmpc-800.webp 800w, images/worldmodel/wmmpc-1600.webp 1600w"
+                                    sizes="(max-width: 900px) 90vw, 600px">
+                                <img src="images/worldmodel/wmmpc-1600.jpg"
+                                    srcset="images/worldmodel/wmmpc-800.jpg 800w, images/worldmodel/wmmpc-1600.jpg 1600w"
+                                    sizes="(max-width: 900px) 90vw, 600px"
+                                    alt="世界モデルとVLMを統合したモデル予測制御WM-MPCのシステム構成図" width="1600" height="807"
+                                    loading="lazy"
+                                    style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                        </div>
+
+                        <h4>手首カメラ画像へのVisual Prompting</h4>
+                        <div class="screenshots" style="display: block;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/worldmodel/visual_prompting-800.webp 800w, images/worldmodel/visual_prompting-1600.webp 1600w"
+                                    sizes="(max-width: 900px) 90vw, 600px">
+                                <img src="images/worldmodel/visual_prompting-1600.jpg"
+                                    srcset="images/worldmodel/visual_prompting-800.jpg 800w, images/worldmodel/visual_prompting-1600.jpg 1600w"
+                                    sizes="(max-width: 900px) 90vw, 600px"
+                                    alt="左右アームの手首カメラ画像にベース座標軸の方向を色分けして描画したVisual Promptingの例" width="1600"
+                                    height="703" loading="lazy"
+                                    style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                        </div>
+                    </div>
+
+                    <div class="project-explain">
+                        <p>
+                            <strong>研究概要</strong><br>
+                            株式会社松尾研究所とソフトバンクロボティクス株式会社の共同研究として，世界モデルを内部予測モデル，視覚言語モデル（VLM）を評価器としてモデル予測制御（MPC）に統合したロボット制御手法WM-MPCを開発しました．世界モデルが複数の候補行動系列から将来の観測動画を自己回帰的に予測し，VLMがその予測動画を追加学習なしのゼロショットで評価することで，最も有望な行動を逐次選択・実行します．
+                        </p>
+                        <p>
+                            <strong>タスク設定</strong><br>
+                            Trossen社の双腕ロボットアームWidowX AIを用い，俯瞰カメラを使わず左右のアーム先端に取り付けた手首カメラのみという視覚制約下で，卓上の茶色いキャップをバケツに入れるPick and Placeタスクに取り組みました．左アームが視覚的な探索・追跡を，右アームが把持・配置を担う双腕協調タスクであり，実機検証では成功率55%（11/20）を達成しました．
+                        </p>
+                        <p>
+                            <strong>開発期間 / 担当範囲</strong><br>
+                            2025年6月～2026年1月の約8か月間．私は世界モデルの動画トークナイザの改良（2025年7月～9月），模倣学習手法ACTとの比較による世界モデルの汎化性能検証（10月～11月），VLMのプロンプト設計によるフェーズ推定およびコスト評価の高精度化（12月～）を担当し，成果をJSAI2026にて共著者として発表しました．
+                        </p>
+                        <p>
+                            <strong>使用技術・環境</strong><br>
+                            Python，PyTorch，VQVAE，GPT-2ベースTransformer，NVIDIA Cosmos Tokenizer，Qwen3-VL（4B / 32B / 30B-A3B），ACT，MuJoCo，Trossen WidowX AI
+                        </p>
+                        <div class="highlight-box">
+                            <p>
+                                <strong>未来を参照しない因果的な動画トークナイザの導入</strong><br>
+                                VideoGPTで用いられる3D畳み込みは，時間方向の畳み込みに未来フレームの情報まで含んでしまうため，逐次的に将来を予測する世界モデルとしては因果性が崩れるという課題がありました．そこでNVIDIA Cosmos TokenizerのCausal 3D畳み込みを参考に，初期フレームの複製によるパディングで未来情報を参照領域から除外するエンコーダへ置き換え，ダウンサンプリング倍率を可変にする改修を加えてVideoGPTに統合しました．
+                            </p>
+                            <p>
+                                <strong>少ないデータでも汎化する世界モデルとVLMプロンプト設計</strong><br>
+                                トマトを白い皿に置く比較実験では，ACTが学習データにない初期位置で把持に失敗する一方，世界モデルによる制御は失敗データを含む学習でも把持に成功し，汎化性能の高さを確認しました．一方で配置の成否判定はVLMの認識力が律速となったため，プロンプト設計に注力しました．
+                            </p>
+                            <p>
+                                具体的には，動作を「grasp」より「hold」のような状態動詞で定義する，アームではなく物体の状態を主語にする，左右カメラからの三角測量による3次元的な整合性を考慮させる，YAML形式で構造化して出力を短い根拠に限定する，といった工夫により，手首視点のみでもSearched→Found→Approached→Held→Placedのフェーズ推定を実現しました．また，32Bモデルでは認識精度と推論時間を両立できる一方，4Bモデルではプロンプトのわずかな変更で結果が大きく変わるなど，モデル規模によるトレードオフも明らかにしました．
+                            </p>
+                        </div>
+                        <p>
+                            <strong>得られた知見</strong><br>
+                            実機検証における失敗の多くは，キャップをバケツの縁に落とすPlaceフェーズの判定ミスであり，人間が同じ手首視点の画像を見ても判断が難しい状況でした．この結果から，システム全体の性能は世界モデルの予測精度以上に，どのような視覚情報を用いて状態を評価するかという観測設計とVLMの判断構造に強く規定されることを学びました．
+                        </p>
+                        <p>
+                            <strong>リンク</strong><br>
+                            <a href="https://pub.confit.atlas.jp/ja/event/jsai2026/presentation/2G4-OS-47a-05" target="_blank"
+                                rel="noopener noreferrer">JSAI2026 発表ページ：世界モデルを用いた実世界ロボット制御</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section>
             <div class="project">
                 <h2>自動運転AIチャレンジ2025 インテグレーション大会</h2>
