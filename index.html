@@ -43,7 +43,7 @@
                 "name": "田原 万丈 (Banjou Tahara)",
                 "isPartOf": { "@id": "https://banban1029.github.io/#website" },
                 "inLanguage": "ja",
-                "dateModified": "2026-12-23T00:00:00+09:00",
+                "dateModified": "2026-12-24T00:00:00+09:00",
                 "mainEntity": { "@id": "https://banban1029.github.io/#person" }
             },
             {
@@ -602,6 +602,162 @@
             background: #000;
         }
 
+        /* ===== Projects：自動で切り替わる総まとめカルーセル ===== */
+        .project-section {
+            scroll-margin-top: 90px;
+        }
+
+        .pj-carousel {
+            background: #ffffff;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            padding: 22px 0 18px;
+            margin: 20px 0 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .pj-viewport {
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        .pj-track {
+            display: flex;
+            gap: var(--pj-gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            will-change: transform;
+            --pj-gap: 28px;
+        }
+
+        .pj-track.is-animating {
+            transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .pj-slide {
+            flex: 0 0 var(--pj-w);
+            --pj-w: 56%;
+            opacity: 0.45;
+            transform: scale(0.94);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .pj-slide.is-active {
+            opacity: 1;
+            transform: none;
+        }
+
+        .pj-slide a {
+            display: block;
+            color: #111;
+            text-decoration: none;
+        }
+
+        .pj-slide picture,
+        .pj-slide img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            background: #f1f3f5;
+        }
+
+        .pj-title {
+            margin: 12px 8px 2px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.4;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .pj-sub {
+            margin: 0 8px;
+            font-size: 0.95rem;
+            color: #555;
+            text-align: center;
+            text-wrap: balance;
+        }
+
+        .pj-slide.is-active a:hover .pj-title,
+        .pj-slide.is-active a:focus-visible .pj-title {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .pj-controls {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 16px;
+        }
+
+        .pj-controls button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid #00439c;
+            background: transparent;
+            color: #00439c;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.2s ease;
+        }
+
+        .pj-controls button:hover,
+        .pj-controls button:focus-visible {
+            background: rgba(0, 67, 156, 0.08);
+        }
+
+        .pj-controls svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .pj-controls .pj-play-ic {
+            display: none;
+        }
+
+        .pj-carousel.is-paused .pj-play-ic {
+            display: block;
+        }
+
+        .pj-carousel.is-paused .pj-pause-ic {
+            display: none;
+        }
+
+        @media (max-width: 700px) {
+            .pj-slide {
+                --pj-w: 80%;
+            }
+
+            .pj-track {
+                --pj-gap: 14px;
+            }
+
+            .pj-title {
+                font-size: 1.05rem;
+            }
+
+            .pj-sub {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .pj-track.is-animating,
+            .pj-slide {
+                transition: none;
+            }
+        }
+
         /* 縦長動画（スマートフォン撮影）は幅を抑えて中央に置く */
         .media-video-portrait {
             max-width: 432px;
@@ -857,7 +1013,7 @@
                 <span class="name-ja">田原 万丈</span>
                 <span class="name-en">Banjou Tahara</span>
             </h1>
-            <p class="last-updated">最終更新日：2026年12月17日</p>
+            <p class="last-updated">最終更新日：2026年12月24日</p>
         </div>
     </header>
 
@@ -1056,7 +1212,88 @@
         <hr>
 
         <h1 id="projects">Projects</h1>
-        <section>
+        <div class="pj-carousel" data-interval="3000" aria-roledescription="carousel" aria-label="プロジェクト一覧">
+            <div class="pj-viewport">
+                <ul class="pj-track">
+                    <li class="pj-slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 7">
+                        <a href="#pj-siggraphasia">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/siggraphasia.webp">
+                                <img src="images/carousel/siggraphasia.jpg" alt="補足動画より，振動の有無で凹凸の見え方を比較したスタンフォードバニーへの投影" width="960" height="720" decoding="async">
+                            </picture>
+                            <p class="pj-title">SIGGRAPH Asia 2026</p>
+                            <p class="pj-sub">ポスター発表 / Student Volunteer（438名中200名に選出）</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="2 / 7">
+                        <a href="#pj-worldmodel">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/worldmodel.webp">
+                                <img src="images/carousel/worldmodel.jpg" alt="双腕ロボットアームとキャップを入れるバケツ" width="960" height="720" decoding="async">
+                            </picture>
+                            <p class="pj-title">世界モデルを用いた実世界ロボット制御</p>
+                            <p class="pj-sub">JSAI2026 / 松尾研究所×ソフトバンクロボティクス共同研究</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="3 / 7">
+                        <a href="#pj-aichallenge">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/aichallenge.webp">
+                                <img src="images/carousel/aichallenge.jpg" alt="決勝大会の解説席に座る田原万丈" width="960" height="720" loading="lazy" decoding="async">
+                            </picture>
+                            <p class="pj-title">自動運転AIチャレンジ2025</p>
+                            <p class="pj-sub">企業の部 予選4位・決勝7位（249チーム中）</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="4 / 7">
+                        <a href="#pj-mibot">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/mibot.webp">
+                                <img src="images/carousel/mibot.jpg" alt="自動走行する1人乗り小型EV mibot" width="960" height="720" loading="lazy" decoding="async">
+                            </picture>
+                            <p class="pj-title">mibotのデジタルツイン環境構築</p>
+                            <p class="pj-sub">KGモーターズ / Autoware・AWSIM・Unity</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="5 / 7">
+                        <a href="#pj-minipupper">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/minipupper.webp">
+                                <img src="images/carousel/minipupper.jpg" alt="お手をするMini Pupper" width="960" height="720" loading="lazy" decoding="async">
+                            </picture>
+                            <p class="pj-title">Mini Pupperの自律対話システム</p>
+                            <p class="pj-sub">大阪大学 自主研究奨励事業2023 採択</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="6 / 7">
+                        <a href="#pj-cupcon">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/cupcon.webp">
+                                <img src="images/carousel/cupcon.jpg" alt="虫眼鏡型デバイスを握って覗き込む様子" width="960" height="720" loading="lazy" decoding="async">
+                            </picture>
+                            <p class="pj-title">CupCon ～Chase the Sense～</p>
+                            <p class="pj-sub">深度カメラとモーションセンサで遊ぶ記憶・追跡ゲーム</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="7 / 7">
+                        <a href="#pj-yosakoi">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/yosakoi.webp">
+                                <img src="images/carousel/yosakoi.jpg" alt="拳を突き上げてよさこいを演舞する田原万丈" width="960" height="720" decoding="async">
+                            </picture>
+                            <p class="pj-title">よさこい演舞「祭楽人」</p>
+                            <p class="pj-sub">こいや祭り 優秀賞 / 広報・映像制作を統括</p>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="pj-controls">
+                <button type="button" class="pj-prev" aria-label="前のプロジェクト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" /></svg></button>
+                <button type="button" class="pj-toggle" aria-label="自動切り替えを一時停止"><svg class="pj-pause-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" /></svg><svg class="pj-play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></button>
+                <button type="button" class="pj-next" aria-label="次のプロジェクト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg></button>
+            </div>
+        </div>
+        <section id="pj-siggraphasia" class="project-section">
             <div class="project">
                 <h2>国際会議：SIGGRAPH Asia 2026でのポスター発表とStudent&nbsp;Volunteer</h2>
                 <h3>クアラルンプールで開催されたCG分野のトップカンファレンスにて，ポスター発表者とStudent Volunteerを兼任</h3>
@@ -1168,7 +1405,7 @@
             </div>
         </section>
 
-        <section>
+        <section id="pj-worldmodel" class="project-section">
             <div class="project">
                 <h2>ロボット制御研究：世界モデルを用いた実世界ロボット制御</h2>
                 <h3>株式会社松尾研究所とソフトバンクロボティクス株式会社の共同研究，人工知能学会全国大会（JSAI2026）にて発表</h3>
@@ -1268,16 +1505,13 @@
                             <div class="highlight-box">
                                 <p>
                                     <strong>世界モデルの強みに関する議論</strong><br>
-                                    世界モデルがVLA（視覚言語行動モデル）に対してどこで優位かを，チームで繰り返し議論しました．
-                                </p>
-                                <p>
-                                    使い方は<strong style="color: #ff6b6b; display: inline;">Policy・Planner・Simulator・Evaluatorの4つに分類でき</strong>，われわれのWM-MPCはPlannerにあたります．
+                                    世界モデルがVLA（視覚言語行動モデル）に対してどこで優位かを，チームで繰り返し議論しました．使い方はPolicy・Planner・Simulator・Evaluatorの4つに分類でき，われわれのWM-MPCはPlannerにあたります．
                                 </p>
                                 <p>
                                     また，VLAなどの模倣学習は，ロボットを遠隔操作して集めた正解のエキスパートデータを前提とします．一方，世界モデルは環境のダイナミクスそのものを学習するため，<strong style="color: #ff6b6b; display: inline;">失敗データやタスクを指定しないプレイデータ，さらには人の動作データからも学習できます．</strong>
                                 </p>
                                 <p>
-                                    例えば飲食店にヒューマノイドを導入する場合，店員がロボットをテレオペレーションしながら接客するのは現実的ではありません．しかし世界モデルであれば，営業中の店員の作業や客とのやり取りをモーションキャプチャで記録するだけで，学習データにできる可能性があります．汎用性を追求せずとも，その店舗の業務に特化して学習できればよく，データ収集のコストを大きく下げられる点が強みだと考えています．
+                                    例えば飲食店にヒューマノイドを導入する場合，店員がロボットをテレオペレーションしながら接客するのは現実的ではありません．しかし世界モデルであれば，営業中の店員の作業や客とのやり取りをモーションキャプチャで記録するだけで，学習データにできる可能性があります．汎用性を追求せずとも，その店舗の業務に特化して学習できればよく，<strong style="color: #ff6b6b; display: inline;">データ収集のコストを大きく下げられる点が強み</strong>だと考えています．
                                 </p>
                             </div>
                         </div>
@@ -1301,7 +1535,7 @@
             </div>
         </section>
 
-        <section>
+        <section id="pj-aichallenge" class="project-section">
             <div class="project">
                 <h2>自動運転AIチャレンジ2025 インテグレーション大会</h2>
                 <h3>企業の部において総エントリー249チーム中，予選4位および決勝7位を獲得</h3>
@@ -1394,7 +1628,7 @@
             </div>
         </section>
 
-        <section>
+        <section id="pj-mibot" class="project-section">
             <div class="project">
                 <h2>自動運転システム開発：AWSIMを用いた自社EV mibotのデジタルツイン環境構築</h2>
                 <h3>KGモーターズ株式会社における自動運転システム開発およびアセットパイプラインの構築</h3>
@@ -1460,7 +1694,7 @@
             </div>
         </section>
 
-        <section>
+        <section id="pj-minipupper" class="project-section">
             <div class="project">
                 <h2>四足歩行ロボット制御：Mini Pupperを用いたマルチモーダル自律対話システム</h2>
                 <h3>大阪大学自主研究奨励事業2023採択プロジェクトおよび技術検証</h3>
@@ -1513,7 +1747,7 @@
             </div>
         </section>
 
-        <section>
+        <section id="pj-cupcon" class="project-section">
             <div class="project">
                 <h2>CupCon ～Chase the Sense～</h2>
                 <h3>深度カメラとモーションセンサで操作する，カップシャッフルの記憶・追跡ゲーム</h3>
@@ -1617,7 +1851,7 @@
                 </div>
             </div>
         </section>
-        <section>
+        <section id="pj-yosakoi" class="project-section">
             <style>
                 .yosakoi-awards {
                     display: flex;
@@ -1846,9 +2080,9 @@
 
             <p>
                 <strong>学習に用いた専門書</strong><br>
-                Physically Based Rendering: From Theory to Implementation, 4th ed., Matt Pharr, Wenzel Jakob, Greg
+                1. Physically Based Rendering: From Theory to Implementation, 4th ed., Matt Pharr, Wenzel Jakob, Greg
                 Humphreys, MIT Press, 2023.<br>
-                質感科学ハンドブック, 小松英彦, 富永昌二, 西田眞也 編, 東京大学出版会, 2025.
+                2. 質感科学ハンドブック, 小松英彦, 富永昌二, 西田眞也 編, 東京大学出版会, 2025.
             </p>
         </section>
 
@@ -1879,6 +2113,133 @@
     <footer>
         <p>&copy; 2026 Banjou Tahara</p>
     </footer>
+    <script>
+        // Projects のカルーセル：一定間隔で自動的に次へ進み，端まで来たら先頭へつながる．
+        // 止まるのは一時停止ボタンを押したとき・画面外にあるとき・タブが裏にあるときだけ．
+        // 「視差効果を減らす」設定の端末では，スライドの動きを省いて瞬時に切り替える．
+        (function () {
+            var root = document.querySelector('.pj-carousel');
+            if (!root) return;
+            var viewport = root.querySelector('.pj-viewport');
+            var track = root.querySelector('.pj-track');
+            var originals = Array.prototype.slice.call(track.children);
+            var n = originals.length;
+            var interval = parseInt(root.getAttribute('data-interval'), 10) || 4000;
+            var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var CLONES = 2;
+
+            // 両端に複製を置き，ループの継ぎ目を見せない
+            function makeClone(el) {
+                var c = el.cloneNode(true);
+                c.setAttribute('aria-hidden', 'true');
+                c.classList.add('is-clone');
+                c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
+                return c;
+            }
+            for (var i = 0; i < CLONES; i++) {
+                track.insertBefore(makeClone(originals[n - 1 - i]), track.firstChild);
+                track.appendChild(makeClone(originals[i]));
+            }
+            var slides = Array.prototype.slice.call(track.children);
+            var pos = CLONES; // slides 内の位置
+            var timer = null;
+            var userPaused = false;
+            var visible = true;
+
+            function realIndex(p) { return ((p - CLONES) % n + n) % n; }
+
+            function layout(animate) {
+                // 両脇のスライドは縮小表示なので，変形前の幅（offsetWidth）で位置を計算する
+                var w = slides[0].offsetWidth;
+                var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+                var x = (viewport.clientWidth - w) / 2 - pos * (w + gap);
+                track.classList.toggle('is-animating', !!animate);
+                track.style.transform = 'translate3d(' + x + 'px,0,0)';
+                slides.forEach(function (el, k) {
+                    var active = realIndex(k) === realIndex(pos);
+                    el.classList.toggle('is-active', k === pos || (active && !animate));
+                });
+                originals.forEach(function (el, k) {
+                    var active = k === realIndex(pos);
+                    el.querySelector('a').tabIndex = active ? 0 : -1;
+                    el.setAttribute('aria-current', active ? 'true' : 'false');
+                });
+            }
+
+            function go(p) {
+                pos = p;
+                layout(true);
+                if (reduceMotion) settle();
+            }
+
+            // 複製の位置で止まったら，同じ見た目の本物の位置へ瞬時に戻す
+            function settle() {
+                if (pos < CLONES || pos >= CLONES + n) {
+                    pos = CLONES + realIndex(pos);
+                    layout(false);
+                }
+            }
+            track.addEventListener('transitionend', function (e) {
+                if (e.target === track) settle();
+            });
+
+            function shouldRun() { return !userPaused && visible && !document.hidden; }
+            function schedule() {
+                clearInterval(timer);
+                timer = shouldRun() ? setInterval(function () { go(pos + 1); }, interval) : null;
+            }
+
+            var toggle = root.querySelector('.pj-toggle');
+            function syncToggle() {
+                root.classList.toggle('is-paused', userPaused);
+                toggle.setAttribute('aria-label', userPaused ? '自動切り替えを再開' : '自動切り替えを一時停止');
+            }
+            toggle.addEventListener('click', function () { userPaused = !userPaused; syncToggle(); schedule(); });
+            root.querySelector('.pj-prev').addEventListener('click', function () { settle(); go(pos - 1); schedule(); });
+            root.querySelector('.pj-next').addEventListener('click', function () { settle(); go(pos + 1); schedule(); });
+
+            // 両脇のスライドを押したときは，その項目へ移動せず中央へ寄せる
+            slides.forEach(function (el, k) {
+                el.querySelector('a').addEventListener('click', function (e) {
+                    if (k !== pos) { e.preventDefault(); settle(); go(pos + (k > pos ? 1 : -1)); schedule(); }
+                });
+            });
+
+            // スワイプ操作
+            var startX = null, startY = null;
+            viewport.addEventListener('pointerdown', function (e) { startX = e.clientX; startY = e.clientY; });
+            viewport.addEventListener('pointerup', function (e) {
+                if (startX === null) return;
+                var dx = e.clientX - startX, dy = e.clientY - startY;
+                startX = null;
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                    settle(); go(pos + (dx < 0 ? 1 : -1)); schedule();
+                }
+            });
+            // スワイプ後に指を離した位置のリンクが開かないようにする
+            viewport.addEventListener('click', function (e) {
+                if (viewport._swiped) { e.preventDefault(); e.stopPropagation(); viewport._swiped = false; }
+            }, true);
+            viewport.addEventListener('pointermove', function (e) {
+                if (startX !== null && Math.abs(e.clientX - startX) > 10) viewport._swiped = true;
+            });
+            viewport.addEventListener('pointerdown', function () { viewport._swiped = false; });
+
+            root.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') { settle(); go(pos - 1); schedule(); }
+                else if (e.key === 'ArrowRight') { settle(); go(pos + 1); schedule(); }
+            });
+            document.addEventListener('visibilitychange', schedule);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; schedule(); }, { threshold: 0.3 }).observe(root);
+            }
+            window.addEventListener('resize', function () { layout(false); });
+
+            syncToggle();
+            layout(false);
+            schedule();
+        })();
+    </script>
     <script>
         // 動画：画面に入ったときだけ自動再生し，画面外では一時停止する．
         // 「視差効果を減らす」設定の端末では自動再生しない（再生ボタンで再生可能）．
