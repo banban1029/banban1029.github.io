@@ -378,6 +378,34 @@
             }
         }
 
+        .project-explain .wm-refs {
+            font-size: 0.85rem;
+            color: #555;
+            overflow-wrap: anywhere;
+        }
+
+        .project-explain .wm-zoom {
+            display: none;
+            margin: 10px 0 0;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .project-explain .wm-zoom {
+                display: block;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .project-explain .wm-refs {
+                font-size: 0.78rem;
+            }
+
+            .project-explain-wide .box-grid {
+                gap: 14px;
+            }
+        }
+
         .project-explain ul li {
             font-size: 0.9rem;
             padding: 6px 0;
@@ -1031,20 +1059,20 @@
                     <div class="project-media">
                         <h4>技術動画</h4>
 
-                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ 双腕ロボットアームによる実機タスクの様子（2倍速）</h5>
+                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ Pick：キャップを掴む（2倍速）</h5>
                         <div class="media-video" style="margin-bottom: 20px;">
                             <video controls muted loop playsinline preload="metadata" data-autoplay
-                                poster="videos/world_model_poster.jpg" width="1280" height="720">
-                                <source src="videos/world_model.mp4" type="video/mp4">
+                                poster="videos/world_model_pick_poster.jpg" width="1280" height="720">
+                                <source src="videos/world_model_pick.mp4" type="video/mp4">
                                 お使いのブラウザは動画再生に対応していません．
                             </video>
                         </div>
 
-                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ 実験環境の全景（2倍速）</h5>
+                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ Place：キャップをバケツに入れる（2倍速）</h5>
                         <div class="media-video" style="margin-bottom: 20px;">
                             <video controls muted loop playsinline preload="metadata" data-autoplay
-                                poster="videos/world_model_overview_poster.jpg" width="1280" height="720">
-                                <source src="videos/world_model_overview.mp4" type="video/mp4">
+                                poster="videos/world_model_place_poster.jpg" width="1280" height="720">
+                                <source src="videos/world_model_place.mp4" type="video/mp4">
                                 お使いのブラウザは動画再生に対応していません．
                             </video>
                         </div>
@@ -1089,17 +1117,22 @@
                     <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
                         <p style="margin-bottom: 10px;"><strong>WM-MPCのシステム構成</strong></p>
                         <div class="screenshots" style="display: block; margin-bottom: 24px;">
-                            <picture>
-                                <source type="image/webp"
-                                    srcset="images/worldmodel/wmmpc-800.webp 800w, images/worldmodel/wmmpc-1600.webp 1600w"
-                                    sizes="(max-width: 900px) 90vw, 900px">
-                                <img src="images/worldmodel/wmmpc-1600.jpg"
-                                    srcset="images/worldmodel/wmmpc-800.jpg 800w, images/worldmodel/wmmpc-1600.jpg 1600w"
-                                    sizes="(max-width: 900px) 90vw, 900px"
-                                    alt="世界モデルとVLMを統合したモデル予測制御WM-MPCのシステム構成図" width="1600" height="807"
-                                    loading="lazy"
-                                    style="width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto;">
-                            </picture>
+                            <a href="images/worldmodel/wmmpc-1600.jpg" target="_blank" rel="noopener noreferrer"
+                                aria-label="WM-MPCのシステム構成図を拡大して開く">
+                                <picture>
+                                    <source type="image/webp"
+                                        srcset="images/worldmodel/wmmpc-800.webp 800w, images/worldmodel/wmmpc-1600.webp 1600w"
+                                        sizes="(max-width: 900px) 90vw, 900px">
+                                    <img src="images/worldmodel/wmmpc-1600.jpg"
+                                        srcset="images/worldmodel/wmmpc-800.jpg 800w, images/worldmodel/wmmpc-1600.jpg 1600w"
+                                        sizes="(max-width: 900px) 90vw, 900px"
+                                        alt="世界モデルとVLMを統合したモデル予測制御WM-MPCのシステム構成図" width="1600" height="807"
+                                        loading="lazy"
+                                        style="width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto;">
+                                </picture>
+                            </a>
+                            <p class="wm-zoom"><a class="btn-open" href="images/worldmodel/wmmpc-1600.jpg" target="_blank"
+                                    rel="noopener noreferrer">構成図を拡大して開く</a></p>
                         </div>
                         <div class="box-grid">
                             <div class="highlight-box">
@@ -1140,11 +1173,11 @@
                             <a href="https://pub.confit.atlas.jp/ja/event/jsai2026/presentation/2G4-OS-47a-05" target="_blank"
                                 rel="noopener noreferrer">JSAI2026 発表ページ：世界モデルを用いた実世界ロボット制御</a>
                         </p>
-                        <p style="font-size: 0.85rem; color: #555;">
+                        <p class="wm-refs">
                             <strong>参考文献</strong><br>
                             <span id="wm-ref-1">[1] W. Yan, Y. Zhang, P. Abbeel, and A. Srinivas, "VideoGPT: Video Generation using VQ-VAE and Transformers," <a href="https://arxiv.org/abs/2104.10157" target="_blank" rel="noopener noreferrer">arXiv:2104.10157</a>, 2021.</span><br>
                             <span id="wm-ref-2">[2] N. Agarwal et al., "Cosmos World Foundation Model Platform for Physical AI," <a href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener noreferrer">arXiv:2501.03575</a>, 2025.</span><br>
-                            <span id="wm-ref-3">[3] T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware," <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">arXiv:2304.13705</a>, 2023.</span>
+                            <span id="wm-ref-3">[3] T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware," Robotics: Science and Systems (RSS), 2023, <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">arXiv:2304.13705</a>.</span>
                         </p>
                     </div>
                 </div>
