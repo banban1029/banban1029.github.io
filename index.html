@@ -1050,10 +1050,10 @@
                         </div>
                     </div>
 
-                    <div class="project-explain">
+                    <div class="project-explain" style="text-wrap: pretty;">
                         <p>
                             <strong>研究概要</strong><br>
-                            世界モデルと視覚言語モデル（VLM）をモデル予測制御（MPC）に統合したロボット制御手法WM-MPCを開発しました．<strong style="color: #ff6b6b; display: inline;">世界モデルが候補行動ごとに将来の観測動画を予測し，VLMがそれを評価して最良の行動を選びます．</strong>VLMは追加学習なしで評価器として使えます．
+                            世界モデルと視覚言語モデル（VLM）をモデル予測制御（MPC）に統合したロボット制御手法WM-MPCを開発しました．<strong style="color: #ff6b6b; display: inline;">世界モデルが候補行動ごとに将来の観測動画を予測し，VLMがそれを評価して最良の行動を選びます．</strong>VLMは追加学習なしで評価器に使えます．
                         </p>
                         <p>
                             <strong>タスク設定</strong><br>
@@ -1061,7 +1061,7 @@
                         </p>
                         <p>
                             <strong>手首カメラ画像へのVisual Prompting</strong><br>
-                            VLMに次に動かす方向を選ばせるため，<strong style="color: #ff6b6b; display: inline;">ロボットの座標軸（±X，±Y）を色分けした矢印として手首カメラ画像に描き込みました．</strong>左右のアームは同じ向きに設置されているため，両視点で共通の矢印を使えます．
+                            VLMに次に動かす方向を選ばせるため，座標軸を色分けした矢印として手首カメラ画像に描き込みました．左右のアームは同じ向きに設置されているため，両視点で共通の矢印を使えます．
                         </p>
                         <div class="screenshots" style="display: block; margin-bottom: 18px;">
                             <picture>
@@ -1078,7 +1078,7 @@
                         </div>
                         <p>
                             <strong>開発期間 / 担当範囲</strong><br>
-                            2025年6月～2026年1月．動画トークナイザの改良，ACTとの比較による汎化性能の検証，VLMのプロンプト設計を担当しました．
+                            2025年6月～2026年5月．動画トークナイザの改良，ACTとの比較による汎化性能の検証，VLMのプロンプト設計を担当しました．
                         </p>
                         <p>
                             <strong>使用技術・環境</strong><br>
@@ -1086,7 +1086,7 @@
                         </p>
                     </div>
 
-                    <div class="project-explain project-explain-wide">
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
                         <p style="margin-bottom: 10px;"><strong>WM-MPCのシステム構成</strong></p>
                         <div class="screenshots" style="display: block; margin-bottom: 24px;">
                             <picture>
@@ -1105,11 +1105,11 @@
                             <div class="highlight-box">
                                 <p>
                                     <strong>未来を参照しない因果的な動画トークナイザ</strong><br>
-                                    VideoGPTの3D畳み込みは未来のフレームまで参照するため，逐次的な将来予測では因果性が崩れます．NVIDIA Cosmos Tokenizerを参考に，<strong style="color: #ff6b6b; display: inline;">未来のフレームを参照しないエンコーダ</strong>へ置き換えました．
+                                    VideoGPT<a href="#wm-ref-1" style="text-decoration: none;">[1]</a>の3D畳み込みは未来のフレームまで参照するため，逐次的な将来予測では因果性が崩れます．NVIDIA Cosmos Tokenizer<a href="#wm-ref-2" style="text-decoration: none;">[2]</a>を参考に，<strong style="color: #ff6b6b; display: inline;">未来のフレームを参照しないエンコーダ</strong>へ置き換えました．
                                 </p>
                                 <p>
                                     <strong>汎化性能の検証とVLMのプロンプト設計</strong><br>
-                                    トマトを皿に置く比較実験で，ACTは学習データにない初期位置で把持に失敗しましたが，<strong style="color: #ff6b6b; display: inline;">世界モデルは失敗データを含む学習でも把持に成功しました．</strong>
+                                    物体を皿に置く比較実験で，ACT（模倣学習）<a href="#wm-ref-3" style="text-decoration: none;">[3]</a>は学習データにない位置で把持に失敗しましたが，<strong style="color: #ff6b6b; display: inline;">世界モデルは失敗データを含む学習でも把持できました．</strong>
                                 </p>
                                 <p>
                                     一方，配置の判定はVLMの認識力が律速でした．動作を状態動詞（grasp→hold）で定義する，物体を主語にする，左右カメラ間の3次元的な整合性を考慮させる，YAMLで構造化するといった工夫により，<strong style="color: #ff6b6b; display: inline;">手首視点のみでのフェーズ推定</strong>を実現しました．
@@ -1121,21 +1121,30 @@
                                     世界モデルがVLA（視覚言語行動モデル）に対してどこで優位かを，チームで繰り返し議論しました．
                                 </p>
                                 <p>
-                                    使い方は<strong style="color: #ff6b6b; display: inline;">Policy・Planner・Simulator・Evaluatorの4つに分類でき</strong>，WM-MPCはPlannerにあたります．
+                                    使い方は<strong style="color: #ff6b6b; display: inline;">Policy・Planner・Simulator・Evaluatorの4つに分類でき</strong>，われわれのWM-MPCはPlannerにあたります．
                                 </p>
                                 <p>
-                                    また，VLAはエキスパートデータを前提としますが，<strong style="color: #ff6b6b; display: inline;">世界モデルは失敗データや人の動作データからも学習できます．</strong>例えば店舗にヒューマノイドを導入する場合でも，テレオペで正解データを集める代わりに，店員の作業をモーションキャプチャで記録して学習に使える可能性があります．
+                                    また，VLAなどの模倣学習は，ロボットを遠隔操作して集めた正解のエキスパートデータを前提とします．一方，世界モデルは環境のダイナミクスそのものを学習するため，<strong style="color: #ff6b6b; display: inline;">失敗データやタスクを指定しないプレイデータ，さらには人の動作データからも学習できます．</strong>
+                                </p>
+                                <p>
+                                    例えば飲食店にヒューマノイドを導入する場合，店員がロボットをテレオペレーションしながら接客するのは現実的ではありません．しかし世界モデルであれば，営業中の店員の作業や客とのやり取りをモーションキャプチャで記録するだけで，学習データにできる可能性があります．汎用性を追求せずとも，その店舗の業務に特化して学習できればよく，データ収集のコストを大きく下げられる点が強みだと考えています．
                                 </p>
                             </div>
                         </div>
                         <p>
                             <strong>得られた知見</strong><br>
-                            失敗の多くはキャップをバケツの縁に落とすPlaceの判定ミスで，人が同じ画像を見ても判断が難しい状況でした．性能を決めるのは世界モデルの予測精度以上に，<strong style="color: #ff6b6b; display: inline;">どの視覚情報で状態を評価するかという観測設計</strong>であると学びました．
+                            失敗の多くは，キャップがまだバケツの真上にないのにVLMが「入れられる」と判断し，縁に落としてしまうものでした．人が同じ手首カメラの画像を見ても判断が難しい状況です．性能を決めるのは世界モデルの予測精度以上に，<strong style="color: #ff6b6b; display: inline;">どの視覚情報で状態を評価するかという観測設計</strong>であると学びました．
                         </p>
                         <p>
                             <strong>リンク</strong><br>
                             <a href="https://pub.confit.atlas.jp/ja/event/jsai2026/presentation/2G4-OS-47a-05" target="_blank"
                                 rel="noopener noreferrer">JSAI2026 発表ページ：世界モデルを用いた実世界ロボット制御</a>
+                        </p>
+                        <p style="font-size: 0.85rem; color: #555;">
+                            <strong>参考文献</strong><br>
+                            <span id="wm-ref-1">[1] W. Yan, Y. Zhang, P. Abbeel, and A. Srinivas, "VideoGPT: Video Generation using VQ-VAE and Transformers," <a href="https://arxiv.org/abs/2104.10157" target="_blank" rel="noopener noreferrer">arXiv:2104.10157</a>, 2021.</span><br>
+                            <span id="wm-ref-2">[2] N. Agarwal et al., "Cosmos World Foundation Model Platform for Physical AI," <a href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener noreferrer">arXiv:2501.03575</a>, 2025.</span><br>
+                            <span id="wm-ref-3">[3] T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware," <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">arXiv:2304.13705</a>, 2023.</span>
                         </p>
                     </div>
                 </div>
