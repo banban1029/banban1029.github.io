@@ -347,7 +347,6 @@
             background: #fdfdfd;
             padding: 20px;
             border-radius: 8px;
-            border: 1px solid #e5e5e5;
             margin-bottom: 20px;
         }
 
@@ -601,6 +600,12 @@
             height: auto;
             display: block;
             background: #000;
+        }
+
+        /* 縦長動画（スマートフォン撮影）は幅を抑えて中央に置く */
+        .media-video-portrait {
+            max-width: 432px;
+            margin: 0 auto;
         }
 
         /* ===== About me：プロフィール項目 ===== */
@@ -1053,6 +1058,118 @@
         <h1 id="projects">Projects</h1>
         <section>
             <div class="project">
+                <h2>国際会議：SIGGRAPH Asia 2026でのポスター発表とStudent&nbsp;Volunteer</h2>
+                <h3>クアラルンプールで開催されたCG分野のトップカンファレンスにて，ポスター発表者とStudent Volunteerを兼任</h3>
+                <div class="project-details">
+                    <div class="project-media">
+                        <h4>ポスター発表</h4>
+
+                        <h5 style="color: #555; margin: 10px 0 5px 0; font-size: 0.9rem;">▼ ポスター前で来場者に説明する様子</h5>
+                        <div class="media-video media-video-portrait" style="margin-bottom: 20px;">
+                            <video controls muted loop playsinline preload="metadata" data-autoplay
+                                poster="videos/saposters26-15-presentation_poster.jpg" width="360" height="480">
+                                <source src="videos/saposters26-15-presentation.mp4" type="video/mp4">
+                                お使いのブラウザは動画再生に対応していません．
+                            </video>
+                        </div>
+
+                        <h4>Student Volunteer</h4>
+                        <div class="screenshots" style="display: block;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/siggraphasia/sv_team-800.webp 800w, images/siggraphasia/sv_team-1600.webp 1600w"
+                                    sizes="(max-width: 900px) 90vw, 600px">
+                                <img src="images/siggraphasia/sv_team-1600.jpg"
+                                    srcset="images/siggraphasia/sv_team-800.jpg 800w, images/siggraphasia/sv_team-1600.jpg 1600w"
+                                    sizes="(max-width: 900px) 90vw, 600px"
+                                    alt="揃いのStudent Volunteerシャツを着て会場に立つ田原万丈とSVの仲間" width="1600" height="1067"
+                                    loading="lazy"
+                                    style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                        </div>
+                    </div>
+
+                    <div class="project-explain" style="text-wrap: pretty;">
+                        <p>
+                            <strong>概要</strong><br>
+                            コンピュータグラフィックスとインタラクティブ技術のトップカンファレンスであるSIGGRAPH Asia 2026に参加しました．<strong style="color: #ff6b6b; display: inline;">筆頭著者としてのポスター発表と，Student Volunteerとしての会議運営</strong>を，同じ会期中に両立しました．
+                        </p>
+                        <p>
+                            <strong>ポスター発表</strong><br>
+                            "Surface Relief Representation via High-Speed Layered Projection Synchronized with Circular Micro-Vibration" を発表しました．円軌道で微小振動する投影面に同期して高速に積層投影し，平面上に凹凸形状を表現する研究です．
+                        </p>
+                        <p>
+                            ポスターの前では，海外の研究者や学生と英語での議論を楽しみました．来場者からは<strong style="color: #ff6b6b; display: inline;">「アイデアが面白い」「凹凸がしっかり見えて，質感のリアルさに感動した」</strong>といった声をいただき，研究の手応えを直接感じることができました．
+                        </p>
+                        <p>
+                            <strong>Student Volunteer</strong><br>
+                            <strong style="color: #ff6b6b; display: inline;">応募者438名の中から選ばれた200名</strong>の一人として，世界各地から集まった学生ボランティアとともに会期中の会場運営を支えました．活動の後，SIGGRAPH Asia 2026 Student Volunteer Programから感謝状（Certificate of Appreciation）を受け取りました．
+                        </p>
+                        <div class="screenshots" style="display: block; margin-bottom: 18px;">
+                            <a href="images/siggraphasia/sv_certificate.pdf" target="_blank" rel="noopener noreferrer"
+                                aria-label="Student Volunteerの感謝状をPDFで開く">
+                                <picture>
+                                    <source type="image/webp"
+                                        srcset="images/siggraphasia/sv_certificate-800.webp 800w, images/siggraphasia/sv_certificate-1600.webp 1600w"
+                                        sizes="(max-width: 900px) 90vw, 450px">
+                                    <img src="images/siggraphasia/sv_certificate-1600.jpg"
+                                        srcset="images/siggraphasia/sv_certificate-800.jpg 800w, images/siggraphasia/sv_certificate-1600.jpg 1600w"
+                                        sizes="(max-width: 900px) 90vw, 450px"
+                                        alt="SIGGRAPH Asia 2026 Student Volunteer Programから田原万丈に贈られた感謝状" width="1600"
+                                        height="1132" loading="lazy"
+                                        style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                                </picture>
+                            </a>
+                        </div>
+                        <p>
+                            <strong>会期 / 会場</strong><br>
+                            2026年12月1日～4日，Kuala Lumpur Convention Centre（マレーシア・クアラルンプール）
+                        </p>
+                        <p>
+                            <strong>リンク</strong><br>
+                            <a href="https://doi.org/10.1145/3829333.3847881" target="_blank"
+                                rel="noopener noreferrer">ACM Digital Library：SIGGRAPH Asia 2026 Posters 掲載論文</a><br>
+                            <a href="#publications">本ページのPublications（ティザー画像・補足動画）</a>
+                        </p>
+                    </div>
+
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
+                        <p style="margin-bottom: 10px;"><strong>得られたこと</strong></p>
+                        <div class="box-grid">
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>本番3分前のトラブルを，自らの判断で解決</strong><br>
+                                    Student Volunteerとして担当したセッション会場で，開始の3分前に，登壇者から「発表スライドを映す大型スクリーンが映らない」と相談を受けました．上位のスタッフを呼んでいては開始に間に合いません．その場で自分が対処すると決め，接続部の接触不良を確かめたうえで，登壇者のPCからケーブルをたどって原因をスクリーン側に絞り込み，初めて扱う大型ディスプレイを再起動して投影を復旧させました．<strong style="color: #ff6b6b; display: inline;">慣れない海外の現場でも，指示を待たずに自ら判断し，限られた時間で原因を切り分けて解決できた</strong>経験は，大きな自信になりました．
+                                </p>
+                            </div>
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>視覚で伝える工夫と，言語の壁を越えて議論する楽しさ</strong><br>
+                                    ポスターに加えて動画や画像も用意し，説明を聞かなくても見ればわかる資料に仕上げました．完璧な英語でなくとも，それらを指し示しながら伝えると，言葉だけでは届きにくい原理や見え方の違いも直感的に伝わり，相手の関心や疑問がまっすぐ返ってきました．質問に答え，こちらからも問い返すうちに議論が深まっていく時間は格別で，<strong style="color: #ff6b6b; display: inline;">言語の壁を越えて研究を語り合う楽しさ</strong>を知りました．今後も見ただけで分かる図作りを心掛け，国際的な場で発信を続けていきます．
+                                </p>
+                            </div>
+                        </div>
+                        <p style="margin-bottom: 10px;"><strong>Student Volunteer 集合写真</strong></p>
+                        <div class="screenshots" style="display: block;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/siggraphasia/sv_group-800.webp 800w, images/siggraphasia/sv_group-1600.webp 1600w, images/siggraphasia/sv_group-2400.webp 2400w"
+                                    sizes="(max-width: 900px) 90vw, 1000px">
+                                <img src="images/siggraphasia/sv_group-1600.jpg"
+                                    srcset="images/siggraphasia/sv_group-800.jpg 800w, images/siggraphasia/sv_group-1600.jpg 1600w, images/siggraphasia/sv_group-2400.jpg 2400w"
+                                    sizes="(max-width: 900px) 90vw, 1000px"
+                                    alt="SIGGRAPH Asia 2026 Student Volunteerの集合写真．左上の白丸が田原万丈の位置，右上の円内はその拡大" width="1600"
+                                    height="997" loading="lazy"
+                                    style="width: 100%; max-width: 1000px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="project">
                 <h2>ロボット制御研究：世界モデルを用いた実世界ロボット制御</h2>
                 <h3>株式会社松尾研究所とソフトバンクロボティクス株式会社の共同研究，人工知能学会全国大会（JSAI2026）にて発表</h3>
                 <div class="project-details">
@@ -1256,13 +1373,13 @@
                         <div class="highlight-box">
                             <p>
                                 <strong>車両運動物理に基づく最適化の追求</strong><br>
-                                本コンペティションにおいて最も注力した点は，幾何学的な最短経路の追従だけでなく，車両の限界走行において不可欠な要素となる向心加速度，すなわち横Gを考慮した高度な速度制御アルゴリズムの導入です．
+                                本コンペティションにおいて最も注力した点は，幾何学的な最短経路の追従だけでなく，車両の限界走行において不可欠な要素となる向心加速度，すなわち<strong style="color: #ff6b6b; display: inline;">横Gを考慮した高度な速度制御アルゴリズムの導入</strong>です．
                             </p>
                             <p>
-                                実車走行において，旋回時の最大速度を維持したままコーナリングを行うと，横転やスリップといった致命的な挙動の破綻を招きます．そこでカーブ進入前に適切な減速を行うことで意図的に前輪への荷重移動を発生させ，タイヤのグリップ力を最大限に確保しつつ，横Gを一定値以下に抑えて安定旋回させるロジックを構築しました．
+                                実車走行において，旋回時の最大速度を維持したままコーナリングを行うと，横転やスリップといった致命的な挙動の破綻を招きます．そこでカーブ進入前に適切な減速を行うことで意図的に<strong style="color: #ff6b6b; display: inline;">前輪への荷重移動を発生させ</strong>，タイヤのグリップ力を最大限に確保しつつ，横Gを一定値以下に抑えて安定旋回させるロジックを構築しました．
                             </p>
                             <p>
-                                この物理モデルをベースとして，シミュレータと実機の間にある挙動のギャップを埋めるため，緻密なパラメータチューニングと定量的ログ解析を幾度も重ねました．その結果，車両の安全性を高い次元で担保した上で，周回ラップタイムの大幅な短縮を実現しました．
+                                この物理モデルをベースとして，シミュレータと実機の間にある挙動のギャップを埋めるため，緻密なパラメータチューニングと定量的ログ解析を幾度も重ねました．その結果，<strong style="color: #ff6b6b; display: inline;">車両の安全性を高い次元で担保した上で，周回ラップタイムの大幅な短縮を実現</strong>しました．
                             </p>
                         </div>
                         <p>
@@ -1312,7 +1429,7 @@
                         </p>
                         <p>
                             <strong>開発期間 / 担当範囲</strong><br>
-                            2025年9月公開の技術検証．CADデータの変換からBlenderでのメッシュ最適化，およびUnityへのインポートと物理挙動設定までを一貫して担当しました．
+                            2025年9月公開の技術検証．<strong style="color: #ff6b6b; display: inline;">CADデータの変換からBlenderでのメッシュ最適化，およびUnityへのインポートと物理挙動設定までを一貫して担当</strong>しました．
                         </p>
                         <p>
                             <strong>使用技術・環境</strong><br>
@@ -1331,7 +1448,7 @@
                             インポートの過程で直面した，3Dゲーム開発にも共通する高度なトラブルに対し，論理的なデバッグを行いました．物理挙動設定時にWheelColliderの向きがStartと同時に横を向くバグや，メッシュオブジェクトの中心点とピボットの解離によってタイヤが分裂する現象に対し，親オブジェクトの構造の再定義やUnityAdjustPivotによる原点の再配置によって物理演算を正常化させました．
                         </p>
                         <p>
-                            また，高解像度レンダリングパイプライン環境でマテリアルがピンク色になるShaderの不具合に対しても，HDRPのLitシェーダーへの適切なコンバートを行い，実機同様のリアルな視覚表現と正確な車両物理挙動をUnity上に再現しました．
+                            また，高解像度レンダリングパイプライン環境でマテリアルがピンク色になるShaderの不具合に対しても，HDRPのLitシェーダーへの適切なコンバートを行い，<strong style="color: #ff6b6b; display: inline;">実機同様のリアルな視覚表現と正確な車両物理挙動をUnity上に再現</strong>しました．
                         </p>
                         <p>
                             <strong>リンク</strong><br>
@@ -1372,11 +1489,11 @@
                     <div class="project-explain">
                         <p>
                             <strong>研究概要</strong><br>
-                            小型四足歩行ロボットであるMiniPupper1を用い、Linux環境におけるROS2を用いたシステムを構築しました．ユーザーの音声入力をトリガーとして、LLMによる行動決定と表情生成AIプロンプトエンジニアリングを統合した自律対話システムを個人開発しました．
+                            小型四足歩行ロボットであるMiniPupper1を用い、Linux環境におけるROS2を用いたシステムを構築しました．ユーザーの音声入力をトリガーとして、<strong style="color: #ff6b6b; display: inline;">LLMによる行動決定と表情生成AIプロンプトエンジニアリングを統合した自律対話システム</strong>を個人開発しました．
                         </p>
                         <p>
                             <strong>開発期間 / 役割</strong><br>
-                            2023年7月から2024年1月の約半年間．企画立案，予算運用，技術実装，成果報告までを1名で一貫して担当しました．
+                            2023年7月から2024年1月の約半年間．<strong style="color: #ff6b6b; display: inline;">企画立案，予算運用，技術実装，成果報告までを1名で一貫して担当</strong>しました．
                         </p>
                         <p>
                             <strong>研究背景および動機</strong><br>
@@ -1384,7 +1501,7 @@
                         </p>
                         <p>
                             <strong>エンジニアとしての抱負と得られたマインドセット</strong><br>
-                            実機が駆動音を立てて思い通りに動いた瞬間から，実機制御の奥深さを学びました．同時に，どれほどアルゴリズムを改良しても物理的制約の前には限界があることを知り，ソフトとハードの両面を横断的に捉えられる人材になりたいという強い意識が芽生えました．また，思い通りに動かないエラーすらも，理想と現実のギャップを埋めるための「未知なる挙動の発見」と捉え，失敗をプロセスとして楽しむ心の余裕を培いました．この経験は，正解のない技術課題に挑み続ける現在の研究活動において，大きな支えとなっています．
+                            実機が駆動音を立てて思い通りに動いた瞬間から，実機制御の奥深さを学びました．同時に，どれほどアルゴリズムを改良しても物理的制約の前には限界があることを知り，<strong style="color: #ff6b6b; display: inline;">ソフトとハードの両面を横断的に捉えられる人材になりたい</strong>という強い意識が芽生えました．また，思い通りに動かないエラーすらも，理想と現実のギャップを埋めるための「未知なる挙動の発見」と捉え，失敗をプロセスとして楽しむ心の余裕を培いました．この経験は，正解のない技術課題に挑み続ける現在の研究活動において，大きな支えとなっています．
                         </p>
                         <p>
                             <strong>リンク</strong><br>
@@ -1689,12 +1806,12 @@
                 <tbody>
                     <tr>
                         <td>C</td>
-                        <td>4年</td>
+                        <td>5年</td>
                         <td>ソートやリスト等の基本アルゴリズムを網羅．</td>
                     </tr>
                     <tr>
                         <td>C++，ROS2，OpenCV，OpenGL</td>
-                        <td>4年</td>
+                        <td>5年</td>
                         <td>研究用途．実世界への幾何較正済み投影コンテンツ作成，自動運転開発．</td>
                     </tr>
                     <tr>
@@ -1716,9 +1833,15 @@
             </table>
             <p>
                 <strong>学理</strong><br>
-                計測工学，ヒューマンインタフェース工学，電子工学，制御工学，
+                計測工学，ヒューマンインタフェース工学，電子工学，制御工学，ロボット工学，
                 システム最適化，信号処理，応用物理学，光学，視覚心理学，
-                コンピュータビジョン，コンピュータグラフィックス，機械学習．
+                コンピュータビジョン，コンピュータグラフィックス，人工知能（機械学習・深層学習）．
+            </p>
+
+            <p>
+                <strong>主な技術領域</strong><br>
+                プロジェクションマッピング，質感科学，基盤モデル（LLM，VLM，世界モデル），
+                モデル予測制御，模倣学習，自動運転，デジタルツイン．
             </p>
 
             <p>
