@@ -358,6 +358,12 @@
 
         .project-explain-wide {
             grid-column: 1 / -1;
+            /* 上段との間（行間40px＋段落の余白）が空きすぎるので詰める */
+            margin-top: -22px;
+        }
+
+        .project-explain-wide > :first-child {
+            margin-top: 0;
         }
 
         .project-explain-wide .box-grid {
@@ -1035,7 +1041,7 @@
                 <figure class="profile-photo">
                     <img src="images/BanjouTahara.jpg" alt="田原 万丈（Banjou Tahara）卒業式にて" width="900" height="771">
                     <figcaption>
-                        Graduated First in the Department (Valedictorian)
+                        <strong style="color: #ff6b6b;">Graduated First in the Department</strong> (Valedictorian)
                     </figcaption>
                 </figure>
                 <div>
@@ -1229,7 +1235,7 @@
                         <a href="#pj-worldmodel">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/worldmodel.webp">
-                                <img src="images/carousel/worldmodel.jpg" alt="双腕ロボットアームとキャップを入れるバケツ" width="960" height="720" decoding="async">
+                                <img src="images/carousel/worldmodel.jpg" alt="キャップをバケツに入れようとする双腕ロボットアーム" width="960" height="720" decoding="async">
                             </picture>
                             <p class="pj-title">世界モデルを用いた実世界ロボット制御</p>
                             <p class="pj-sub">JSAI2026 / 松尾研究所×ソフトバンクロボティクス共同研究</p>
