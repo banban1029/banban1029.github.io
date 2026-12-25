@@ -43,7 +43,7 @@
                 "name": "田原 万丈 (Banjou Tahara)",
                 "isPartOf": { "@id": "https://banban1029.github.io/#website" },
                 "inLanguage": "ja",
-                "dateModified": "2026-12-24T00:00:00+09:00",
+                "dateModified": "2026-12-25T00:00:00+09:00",
                 "mainEntity": { "@id": "https://banban1029.github.io/#person" }
             },
             {
@@ -356,13 +356,27 @@
             margin-bottom: 10px;
         }
 
+        /* 「得られたこと」：見出しを大きくし，直下の枠との間を詰める */
+        .project-explain .learn-heading {
+            margin-bottom: 3px;
+        }
+
+        .project-explain .learn-heading strong {
+            font-size: 1.3rem;
+            margin-bottom: 0;
+        }
+
+        .project-explain .learn-heading + .box-grid .highlight-box strong {
+            font-size: 1.05rem;
+        }
+
         .project-explain-wide {
             grid-column: 1 / -1;
             /* 上段との間（行間40px＋段落の余白）が空きすぎるので詰める */
             margin-top: -22px;
         }
 
-        .project-explain-wide > :first-child {
+        .project-explain-wide> :first-child {
             margin-top: 0;
         }
 
@@ -1152,7 +1166,7 @@
                 <span class="name-ja">田原 万丈</span>
                 <span class="name-en">Banjou Tahara</span>
             </h1>
-            <p class="last-updated">最終更新日：2026年12月24日</p>
+            <p class="last-updated">最終更新日：2026年12月25日</p>
         </div>
     </header>
 
@@ -1204,7 +1218,7 @@
                         <dt>長期インターン歴</dt>
                         <dd>KGモーターズ株式会社（1年半, ~2025.12），株式会社松尾研究所（1年, ~2026.05）</dd>
                         <dt>留学先</dt>
-                        <dd>University of California, Davis : Chemical Engineering（2025.08～09，5週間）</dd>
+                        <dd>University of California, Davis（2025.08～09，5週間）</dd>
                         <dt>Student Volunteer</dt>
                         <dd>SIGGRAPH Asia 2026（Selected），IEEE AIxVR 2026</dd>
                     </dl>
@@ -1360,7 +1374,8 @@
                         <a href="#pj-siggraphasia">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/siggraphasia.webp">
-                                <img src="images/carousel/siggraphasia.jpg" alt="補足動画より，振動の有無で凹凸の見え方を比較したスタンフォードバニーへの投影" width="960" height="720" decoding="async">
+                                <img src="images/carousel/siggraphasia.jpg" alt="補足動画より，振動の有無で凹凸の見え方を比較したスタンフォードバニーへの投影"
+                                    width="960" height="720" decoding="async">
                             </picture>
                             <p class="pj-title">SIGGRAPH Asia 2026</p>
                             <p class="pj-sub">ポスター発表 / Student Volunteer</p>
@@ -1370,7 +1385,8 @@
                         <a href="#pj-worldmodel">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/worldmodel.webp">
-                                <img src="images/carousel/worldmodel.jpg" alt="キャップをバケツに入れようとする双腕ロボットアーム" width="960" height="720" decoding="async">
+                                <img src="images/carousel/worldmodel.jpg" alt="キャップをバケツに入れようとする双腕ロボットアーム" width="960"
+                                    height="720" decoding="async">
                             </picture>
                             <p class="pj-title">世界モデルを用いた実世界ロボット制御</p>
                             <p class="pj-sub">JSAI2026 / 松尾研究所×ソフトバンクロボティクス共同研究</p>
@@ -1380,7 +1396,8 @@
                         <a href="#pj-aichallenge">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/aichallenge.webp">
-                                <img src="images/carousel/aichallenge.jpg" alt="決勝大会の解説席に座る田原万丈" width="960" height="720" loading="lazy" decoding="async">
+                                <img src="images/carousel/aichallenge.jpg" alt="決勝大会の解説席に座る田原万丈" width="960"
+                                    height="720" loading="lazy" decoding="async">
                             </picture>
                             <p class="pj-title">自動運転AIチャレンジ2025</p>
                             <p class="pj-sub">企業の部 予選4位・決勝7位（249チーム中）</p>
@@ -1390,7 +1407,8 @@
                         <a href="#pj-mibot">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/mibot.webp">
-                                <img src="images/carousel/mibot.jpg" alt="自動走行する1人乗り小型EV mibot" width="960" height="720" loading="lazy" decoding="async">
+                                <img src="images/carousel/mibot.jpg" alt="自動走行する1人乗り小型EV mibot" width="960" height="720"
+                                    loading="lazy" decoding="async">
                             </picture>
                             <p class="pj-title">mibotのデジタルツイン環境構築</p>
                             <p class="pj-sub">KGモーターズ / Autoware・AWSIM・Unity</p>
@@ -1400,7 +1418,8 @@
                         <a href="#pj-minipupper">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/minipupper.webp">
-                                <img src="images/carousel/minipupper.jpg" alt="お手をするMini Pupper" width="960" height="720" loading="lazy" decoding="async">
+                                <img src="images/carousel/minipupper.jpg" alt="お手をするMini Pupper" width="960"
+                                    height="720" loading="lazy" decoding="async">
                             </picture>
                             <p class="pj-title">Mini Pupperの自律対話システム</p>
                             <p class="pj-sub">大阪大学 自主研究奨励事業2023 採択</p>
@@ -1410,7 +1429,8 @@
                         <a href="#pj-yosakoi">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/yosakoi.webp">
-                                <img src="images/carousel/yosakoi.jpg" alt="拳を突き上げてよさこいを演舞する田原万丈" width="960" height="720" loading="lazy" decoding="async">
+                                <img src="images/carousel/yosakoi.jpg" alt="拳を突き上げてよさこいを演舞する田原万丈" width="960"
+                                    height="720" loading="lazy" decoding="async">
                             </picture>
                             <p class="pj-title">よさこい演舞「祭楽人」</p>
                             <p class="pj-sub">こいや祭り 優秀賞 / 広報・映像制作を統括</p>
@@ -1420,7 +1440,8 @@
                         <a href="#pj-ucdavis">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/ucdavis.webp">
-                                <img src="images/carousel/ucdavis.jpg" alt="UC Davisのロゴの前で親指を立てる田原万丈" width="960" height="720" loading="lazy" decoding="async">
+                                <img src="images/carousel/ucdavis.jpg" alt="UC Davisのロゴの前で親指を立てる田原万丈" width="960"
+                                    height="720" loading="lazy" decoding="async">
                             </picture>
                             <p class="pj-title">UC Davis 留学</p>
                             <p class="pj-sub">Summer Challenge Program / Σグローバルリーダー賞</p>
@@ -1430,7 +1451,8 @@
                         <a href="#pj-cupcon">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/cupcon.webp">
-                                <img src="images/carousel/cupcon.jpg" alt="虫眼鏡型デバイスを握って覗き込む様子" width="960" height="720" decoding="async">
+                                <img src="images/carousel/cupcon.jpg" alt="虫眼鏡型デバイスを握って覗き込む様子" width="960" height="720"
+                                    decoding="async">
                             </picture>
                             <p class="pj-title">CupCon ～Chase the Sense～</p>
                             <p class="pj-sub">深度カメラとモーションセンサで遊ぶ記憶・追跡ゲーム</p>
@@ -1439,9 +1461,18 @@
                 </ul>
             </div>
             <div class="pj-controls">
-                <button type="button" class="pj-prev" aria-label="前のプロジェクト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" /></svg></button>
-                <button type="button" class="pj-toggle" aria-label="自動切り替えを一時停止"><svg class="pj-pause-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z" /></svg><svg class="pj-play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></button>
-                <button type="button" class="pj-next" aria-label="次のプロジェクト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" /></svg></button>
+                <button type="button" class="pj-prev" aria-label="前のプロジェクト"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" />
+                    </svg></button>
+                <button type="button" class="pj-toggle" aria-label="自動切り替えを一時停止"><svg class="pj-pause-ic"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
+                    </svg><svg class="pj-play-ic" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7z" />
+                    </svg></button>
+                <button type="button" class="pj-next" aria-label="次のプロジェクト"><svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.6 16.6 10 18l6-6-6-6-1.4 1.4 4.6 4.6z" />
+                    </svg></button>
             </div>
         </div>
         <section id="pj-siggraphasia" class="project-section">
@@ -1480,18 +1511,24 @@
                     <div class="project-explain" style="text-wrap: pretty;">
                         <p>
                             <strong>概要</strong><br>
-                            コンピュータグラフィックスとインタラクティブ技術のトップカンファレンスであるSIGGRAPH Asia 2026に参加しました．<strong style="color: #ff6b6b; display: inline;">筆頭著者としてのポスター発表と，Student Volunteerとしての会議運営</strong>を，同じ会期中に両立しました．
+                            コンピュータグラフィックスとインタラクティブ技術のトップカンファレンスであるSIGGRAPH Asia 2026に参加しました．<strong
+                                style="color: #ff6b6b; display: inline;">筆頭著者としてのポスター発表と，Student
+                                Volunteerとしての会議運営</strong>を，同じ会期中に両立しました．
                         </p>
                         <p>
                             <strong>ポスター発表</strong><br>
-                            "Surface Relief Representation via High-Speed Layered Projection Synchronized with Circular Micro-Vibration" を発表しました．円軌道で微小振動する投影面に同期して高速に積層投影し，平面上に凹凸形状を表現する研究です．
+                            "Surface Relief Representation via High-Speed Layered Projection Synchronized with Circular
+                            Micro-Vibration" を発表しました．円軌道で微小振動する投影面に同期して高速に積層投影し，平面上に凹凸形状を表現する研究です．
                         </p>
                         <p>
-                            ポスターの前では，海外の研究者や学生と英語での議論を楽しみました．来場者からは<strong style="color: #ff6b6b; display: inline;">「アイデアが面白い」「凹凸がしっかり見えて，質感のリアルさに感動した」</strong>といった声をいただき，研究の手応えを直接感じることができました．
+                            ポスターの前では，海外の研究者や学生と英語での議論を楽しみました．来場者からは<strong
+                                style="color: #ff6b6b; display: inline;">「アイデアが面白い」「凹凸がしっかり見えて，質感のリアルさに感動した」</strong>といった声をいただき，研究の手応えを直接感じることができました．
                         </p>
                         <p>
                             <strong>Student Volunteer</strong><br>
-                            <strong style="color: #ff6b6b; display: inline;">応募者438名の中から選ばれた200名</strong>の一人として，世界各地から集まった学生ボランティアとともに会期中の会場運営を支えました．活動の後，SIGGRAPH Asia 2026 Student Volunteer Programから感謝状（Certificate of Appreciation）を受け取りました．
+                            <strong
+                                style="color: #ff6b6b; display: inline;">応募者438名の中から選ばれた200名</strong>の一人として，世界各地から集まった学生ボランティアとともに会期中の会場運営を支えました．活動の後，SIGGRAPH
+                            Asia 2026 Student Volunteer Programから感謝状（Certificate of Appreciation）を受け取りました．
                         </p>
                         <div class="screenshots" style="display: block; margin-bottom: 18px;">
                             <a href="images/siggraphasia/sv_certificate.pdf" target="_blank" rel="noopener noreferrer"
@@ -1522,18 +1559,21 @@
                     </div>
 
                     <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
-                        <p style="margin-bottom: 10px;"><strong>得られたこと</strong></p>
+                        <p class="learn-heading"><strong>得られたこと</strong></p>
                         <div class="box-grid">
                             <div class="highlight-box">
                                 <p>
                                     <strong>本番3分前のトラブルを，自らの判断で解決</strong><br>
-                                    Student Volunteerとして担当したセッション会場で，開始の3分前に，登壇者から「発表スライドを映す大型スクリーンが映らない」と相談を受けました．上位のスタッフを呼んでいては開始に間に合いません．その場で自分が対処すると決め，接続部の接触不良を確かめたうえで，登壇者のPCからケーブルをたどって原因をスクリーン側に絞り込み，初めて扱う大型ディスプレイを再起動して投影を復旧させました．<strong style="color: #ff6b6b; display: inline;">慣れない海外の現場でも，指示を待たずに自ら判断し，限られた時間で原因を切り分けて解決できた</strong>経験は，大きな自信になりました．
+                                    Student
+                                    Volunteerとして担当したセッション会場で，開始の3分前に，登壇者から「発表スライドを映す大型スクリーンが映らない」と相談を受けました．上位のスタッフを呼んでいては開始に間に合いません．その場で自分が対処すると決め，接続部の接触不良を確かめたうえで，登壇者のPCからケーブルをたどって原因をスクリーン側に絞り込み，初めて扱う大型ディスプレイを再起動して投影を復旧させました．<strong
+                                        style="color: #ff6b6b; display: inline;">慣れない海外の現場でも，指示を待たずに自ら判断し，限られた時間で原因を切り分けて解決できた</strong>経験は，大きな自信になりました．今後も，想定外の時こそ冷静に原因を探り，自ら動ける技術者であり続けます．
                                 </p>
                             </div>
                             <div class="highlight-box">
                                 <p>
                                     <strong>視覚で伝える工夫と，言語の壁を越えて議論する楽しさ</strong><br>
-                                    ポスターに加えて動画や画像も用意し，説明を聞かなくても見ればわかる資料に仕上げました．完璧な英語でなくとも，それらを指し示しながら伝えると，言葉だけでは届きにくい原理や見え方の違いも直感的に伝わり，相手の関心や疑問がまっすぐ返ってきました．質問に答え，こちらからも問い返すうちに議論が深まっていく時間は格別で，<strong style="color: #ff6b6b; display: inline;">言語の壁を越えて研究を語り合う楽しさ</strong>を知りました．今後も見ただけで分かる図作りを心掛け，国際的な場で発信を続けていきます．
+                                    ポスターに加えて動画や画像も用意し，説明を聞かなくても見ればわかる資料に仕上げました．完璧な英語でなくとも，それらを指し示しながら伝えると，言葉だけでは届きにくい原理や見え方の違いも直感的に伝わり，相手の関心や疑問がまっすぐ返ってきました．質問に答え，こちらからも問い返すうちに議論が深まっていく時間は格別で，<strong
+                                        style="color: #ff6b6b; display: inline;">言語の壁を越えて研究を語り合う楽しさ</strong>を知りました．今後も見ただけで分かる図作りを心掛け，国際的な場で発信を続けていきます．
                                 </p>
                             </div>
                         </div>
@@ -1546,8 +1586,8 @@
                                 <img src="images/siggraphasia/sv_group-1600.jpg"
                                     srcset="images/siggraphasia/sv_group-800.jpg 800w, images/siggraphasia/sv_group-1600.jpg 1600w, images/siggraphasia/sv_group-2400.jpg 2400w"
                                     sizes="(max-width: 900px) 90vw, 1000px"
-                                    alt="SIGGRAPH Asia 2026 Student Volunteerの集合写真．左上の白丸が田原万丈の位置，右上の円内はその拡大" width="1600"
-                                    height="997" loading="lazy"
+                                    alt="SIGGRAPH Asia 2026 Student Volunteerの集合写真．左上の白丸が田原万丈の位置，右上の円内はその拡大"
+                                    width="1600" height="997" loading="lazy"
                                     style="width: 100%; max-width: 1000px; height: auto; display: block; margin: 0 auto;">
                             </picture>
                         </div>
@@ -1586,11 +1626,14 @@
                     <div class="project-explain" style="text-wrap: pretty;">
                         <p>
                             <strong>研究概要</strong><br>
-                            世界モデルと視覚言語モデル（VLM）をモデル予測制御（MPC）に統合したロボット制御手法WM-MPCを開発しました．<strong style="color: #ff6b6b; display: inline;">世界モデルが候補行動ごとに将来の観測動画を予測し，VLMがそれを評価して最良の行動を選びます．</strong>VLMは追加学習なしで評価器に使えます．
+                            世界モデルと視覚言語モデル（VLM）をモデル予測制御（MPC）に統合したロボット制御手法WM-MPCを開発しました．<strong
+                                style="color: #ff6b6b; display: inline;">世界モデルが候補行動ごとに将来の観測動画を予測し，VLMがそれを評価して最良の行動を選びます．</strong>VLMは追加学習なしで評価器に使えます．
                         </p>
                         <p>
                             <strong>タスク設定</strong><br>
-                            双腕ロボットアームWidowX AIを用い，俯瞰カメラを使わず手首カメラのみという条件で，キャップをバケツに入れるPick and Placeに取り組みました．左アームが探索を，右アームが把持と配置を担い，<strong style="color: #ff6b6b; display: inline;">実機で成功率55%（11/20）</strong>を達成しました．
+                            双腕ロボットアームWidowX AIを用い，俯瞰カメラを使わず手首カメラのみという条件で，キャップをバケツに入れるPick and
+                            Placeに取り組みました．左アームが探索を，右アームが把持と配置を担い，<strong
+                                style="color: #ff6b6b; display: inline;">実機で成功率55%（11/20）</strong>を達成しました．
                         </p>
                         <p>
                             <strong>手首カメラ画像へのVisual Prompting</strong><br>
@@ -1604,8 +1647,8 @@
                                 <img src="images/worldmodel/visual_prompting-1600.jpg"
                                     srcset="images/worldmodel/visual_prompting-800.jpg 800w, images/worldmodel/visual_prompting-1600.jpg 1600w"
                                     sizes="(max-width: 900px) 90vw, 450px"
-                                    alt="左右アームの手首カメラ画像にベース座標軸の方向を色分けして描画したVisual Promptingの例" width="1600"
-                                    height="703" loading="lazy"
+                                    alt="左右アームの手首カメラ画像にベース座標軸の方向を色分けして描画したVisual Promptingの例" width="1600" height="703"
+                                    loading="lazy"
                                     style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
                             </picture>
                         </div>
@@ -1615,7 +1658,8 @@
                         </p>
                         <p>
                             <strong>使用技術・環境</strong><br>
-                            Python，PyTorch，VQVAE，GPT-2ベースTransformer，NVIDIA Cosmos Tokenizer，Qwen3-VL（4B / 32B / 30B-A3B），ACT，MuJoCo，Trossen WidowX AI
+                            Python，PyTorch，VQVAE，GPT-2ベースTransformer，NVIDIA Cosmos Tokenizer，Qwen3-VL（4B / 32B /
+                            30B-A3B），ACT，MuJoCo，Trossen WidowX AI
                         </p>
                     </div>
 
@@ -1630,56 +1674,72 @@
                                         sizes="(max-width: 900px) 90vw, 900px">
                                     <img src="images/worldmodel/wmmpc-1600.jpg"
                                         srcset="images/worldmodel/wmmpc-800.jpg 800w, images/worldmodel/wmmpc-1600.jpg 1600w"
-                                        sizes="(max-width: 900px) 90vw, 900px"
-                                        alt="世界モデルとVLMを統合したモデル予測制御WM-MPCのシステム構成図" width="1600" height="807"
-                                        loading="lazy"
+                                        sizes="(max-width: 900px) 90vw, 900px" alt="世界モデルとVLMを統合したモデル予測制御WM-MPCのシステム構成図"
+                                        width="1600" height="807" loading="lazy"
                                         style="width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto;">
                                 </picture>
                             </a>
-                            <p class="wm-zoom"><a class="btn-open" href="images/worldmodel/wmmpc-1600.jpg" target="_blank"
-                                    rel="noopener noreferrer">構成図を拡大して開く</a></p>
+                            <p class="wm-zoom"><a class="btn-open" href="images/worldmodel/wmmpc-1600.jpg"
+                                    target="_blank" rel="noopener noreferrer">構成図を拡大して開く</a></p>
                         </div>
                         <div class="box-grid">
                             <div class="highlight-box">
                                 <p>
                                     <strong>未来を参照しない因果的な動画トークナイザ</strong><br>
-                                    VideoGPT<a href="#wm-ref-1" style="text-decoration: none;">[1]</a>の3D畳み込みは未来のフレームまで参照するため，逐次的な将来予測では因果性が崩れます．NVIDIA Cosmos Tokenizer<a href="#wm-ref-2" style="text-decoration: none;">[2]</a>を参考に，<strong style="color: #ff6b6b; display: inline;">未来のフレームを参照しないエンコーダ</strong>へ置き換えました．
+                                    VideoGPT<a href="#wm-ref-1"
+                                        style="text-decoration: none;">[1]</a>の3D畳み込みは未来のフレームまで参照するため，逐次的な将来予測では因果性が崩れます．NVIDIA
+                                    Cosmos Tokenizer<a href="#wm-ref-2"
+                                        style="text-decoration: none;">[2]</a>を参考に，<strong
+                                        style="color: #ff6b6b; display: inline;">未来のフレームを参照しないエンコーダ</strong>へ置き換えました．
                                 </p>
                                 <p>
                                     <strong>汎化性能の検証とVLMのプロンプト設計</strong><br>
-                                    物体を皿に置く比較実験で，ACT（模倣学習）<a href="#wm-ref-3" style="text-decoration: none;">[3]</a>は学習データにない位置で把持に失敗しましたが，<strong style="color: #ff6b6b; display: inline;">世界モデルは失敗データを含む学習でも把持できました．</strong>
+                                    物体を皿に置く比較実験で，ACT（模倣学習）<a href="#wm-ref-3"
+                                        style="text-decoration: none;">[3]</a>は学習データにない位置で把持に失敗しましたが，<strong
+                                        style="color: #ff6b6b; display: inline;">世界モデルは失敗データを含む学習でも把持できました．</strong>
                                 </p>
                                 <p>
-                                    一方，配置の判定はVLMの認識力が律速でした．動作を状態動詞（grasp→hold）で定義する，物体を主語にする，左右カメラ間の3次元的な整合性を考慮させる，YAMLで構造化するといった工夫により，<strong style="color: #ff6b6b; display: inline;">手首視点のみでのフェーズ推定</strong>を実現しました．
+                                    一方，配置の判定はVLMの認識力が律速でした．動作を状態動詞（grasp→hold）で定義する，物体を主語にする，左右カメラ間の3次元的な整合性を考慮させる，YAMLで構造化するといった工夫により，<strong
+                                        style="color: #ff6b6b; display: inline;">手首視点のみでのフェーズ推定</strong>を実現しました．
                                 </p>
                             </div>
                             <div class="highlight-box">
                                 <p>
                                     <strong>世界モデルの強みに関する議論</strong><br>
-                                    世界モデルがVLA（視覚言語行動モデル）に対してどこで優位かを，チームで繰り返し議論しました．使い方はPolicy・Planner・Simulator・Evaluatorの4つに分類でき，われわれのWM-MPCはPlannerにあたります．
+                                    世界モデルがVLAに対してどこで優位かを，チームで繰り返し議論しました．使い方はPolicy・Planner・Simulator・Evaluatorの4つに分類でき，私たちのWM-MPCはPlannerにあたります．
                                 </p>
                                 <p>
-                                    また，VLAなどの模倣学習は，ロボットを遠隔操作して集めた正解のエキスパートデータを前提とします．一方，世界モデルは環境のダイナミクスそのものを学習するため，<strong style="color: #ff6b6b; display: inline;">失敗データやタスクを指定しないプレイデータ，さらには人の動作データからも学習できます．</strong>
+                                    また，VLAなどの模倣学習は，ロボットを遠隔操作して集めた正解のエキスパートデータを前提とします．一方，世界モデルは環境のダイナミクスそのものを学習するため，<strong
+                                        style="color: #ff6b6b; display: inline;">失敗データやタスクを指定しないプレイデータ，さらには人の動作データからも学習できます．</strong>
                                 </p>
                                 <p>
-                                    例えば飲食店にヒューマノイドを導入する場合，店員がロボットをテレオペレーションしながら接客するのは現実的ではありません．しかし世界モデルであれば，営業中の店員の作業や客とのやり取りをモーションキャプチャで記録するだけで，学習データにできる可能性があります．汎用性を追求せずとも，その店舗の業務に特化して学習できればよく，<strong style="color: #ff6b6b; display: inline;">データ収集のコストを大きく下げられる点が強み</strong>だと考えています．
+                                    例えば飲食店にヒューマノイドを導入する場合，店員がロボットをテレオペレーションしながら接客するのは現実的ではありません．しかし世界モデルであれば，営業中の店員の作業や客とのやり取りをモーションキャプチャで記録するだけで，学習データにできる可能性があります．汎用性を追求せずとも，その店舗の業務に特化して学習できればよく，<strong
+                                        style="color: #ff6b6b; display: inline;">データ収集のコストを大きく下げられる点が強み</strong>だと考えています．
                                 </p>
                             </div>
                         </div>
                         <p>
-                            <strong>得られた知見</strong><br>
-                            失敗の多くは，キャップがまだバケツの真上にないのにVLMが「入れられる」と判断し，縁に落としてしまうものでした．人が同じ手首カメラの画像を見ても判断が難しい状況です．性能を決めるのは世界モデルの予測精度以上に，<strong style="color: #ff6b6b; display: inline;">どの視覚情報で状態を評価するかという観測設計</strong>であると学びました．
+                            <strong>得られたこと</strong><br>
+                            失敗の多くは，キャップがまだバケツの真上にないのにVLMが「入れられる」と判断し，縁に落としてしまうものでした．人が同じ手首カメラの画像を見ても判断が難しい状況です．性能を決めるのは世界モデルの予測精度以上に，<strong
+                                style="color: #ff6b6b; display: inline;">どの視覚情報で状態を評価するかという観測設計</strong>であると学びました．失敗の原因をモデルだけに求めず，観測側までさかのぼって考える力が身につきました．今後は，ロボットに限らずシステムを設計するとき，モデルの性能を上げる前に，どのセンサをどこに置き，何を計測すれば状態を正しく判断できるかという観測の設計から考える視点を大切にしていきます．
                         </p>
                         <p>
                             <strong>リンク</strong><br>
-                            <a href="https://pub.confit.atlas.jp/ja/event/jsai2026/presentation/2G4-OS-47a-05" target="_blank"
-                                rel="noopener noreferrer">JSAI2026 発表ページ：世界モデルを用いた実世界ロボット制御</a>
+                            <a href="https://pub.confit.atlas.jp/ja/event/jsai2026/presentation/2G4-OS-47a-05"
+                                target="_blank" rel="noopener noreferrer">JSAI2026 発表ページ：世界モデルを用いた実世界ロボット制御</a>
                         </p>
                         <p class="wm-refs">
                             <strong>参考文献</strong><br>
-                            <span id="wm-ref-1">[1] W. Yan, Y. Zhang, P. Abbeel, and A. Srinivas, "VideoGPT: Video Generation using VQ-VAE and Transformers," <a href="https://arxiv.org/abs/2104.10157" target="_blank" rel="noopener noreferrer">arXiv:2104.10157</a>, 2021.</span><br>
-                            <span id="wm-ref-2">[2] N. Agarwal et al., "Cosmos World Foundation Model Platform for Physical AI," <a href="https://arxiv.org/abs/2501.03575" target="_blank" rel="noopener noreferrer">arXiv:2501.03575</a>, 2025.</span><br>
-                            <span id="wm-ref-3">[3] T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware," Robotics: Science and Systems (RSS), 2023, <a href="https://arxiv.org/abs/2304.13705" target="_blank" rel="noopener noreferrer">arXiv:2304.13705</a>.</span>
+                            <span id="wm-ref-1">[1] W. Yan, Y. Zhang, P. Abbeel, and A. Srinivas, "VideoGPT: Video
+                                Generation using VQ-VAE and Transformers," <a href="https://arxiv.org/abs/2104.10157"
+                                    target="_blank" rel="noopener noreferrer">arXiv:2104.10157</a>, 2021.</span><br>
+                            <span id="wm-ref-2">[2] N. Agarwal et al., "Cosmos World Foundation Model Platform for
+                                Physical AI," <a href="https://arxiv.org/abs/2501.03575" target="_blank"
+                                    rel="noopener noreferrer">arXiv:2501.03575</a>, 2025.</span><br>
+                            <span id="wm-ref-3">[3] T. Z. Zhao, V. Kumar, S. Levine, and C. Finn, "Learning Fine-Grained
+                                Bimanual Manipulation with Low-Cost Hardware," Robotics: Science and Systems (RSS),
+                                2023, <a href="https://arxiv.org/abs/2304.13705" target="_blank"
+                                    rel="noopener noreferrer">arXiv:2304.13705</a>.</span>
                         </p>
                     </div>
                 </div>
@@ -1749,7 +1809,7 @@
                         </p>
                         <p>
                             <strong>制作メンバー / 自身の役割</strong><br>
-                            総勢8名，うち予選と決勝の両方に出場したコアメンバーは4名．私はその中で制御モデルの構築，および走行評価指標の設計と実装を担当しました．
+                            総勢8名，うち予選と決勝の両方に出場したコアメンバーは4名．私はそのリーダーとしてチームを率い，制御モデルの構築，および走行評価指標の設計と実装を担当しました．
                         </p>
                         <p>
                             <strong>参加背景</strong><br>
@@ -1758,13 +1818,16 @@
                         <div class="highlight-box">
                             <p>
                                 <strong>車両運動物理に基づく最適化の追求</strong><br>
-                                本コンペティションにおいて最も注力した点は，幾何学的な最短経路の追従だけでなく，車両の限界走行において不可欠な要素となる向心加速度，すなわち<strong style="color: #ff6b6b; display: inline;">横Gを考慮した高度な速度制御アルゴリズムの導入</strong>です．
+                                本コンペティションにおいて最も注力した点は，幾何学的な最短経路の追従だけでなく，車両の限界走行において不可欠な要素となる向心加速度，すなわち<strong
+                                    style="color: #ff6b6b; display: inline;">横Gを考慮した高度な速度制御アルゴリズムの導入</strong>です．
                             </p>
                             <p>
-                                実車走行において，旋回時の最大速度を維持したままコーナリングを行うと，横転やスリップといった致命的な挙動の破綻を招きます．そこでカーブ進入前に適切な減速を行うことで意図的に<strong style="color: #ff6b6b; display: inline;">前輪への荷重移動を発生させ</strong>，タイヤのグリップ力を最大限に確保しつつ，横Gを一定値以下に抑えて安定旋回させるロジックを構築しました．
+                                実車走行において，旋回時の最大速度を維持したままコーナリングを行うと，横転やスリップといった致命的な挙動の破綻を招きます．そこでカーブ進入前に適切な減速を行うことで意図的に<strong
+                                    style="color: #ff6b6b; display: inline;">前輪への荷重移動を発生させ</strong>，タイヤのグリップ力を最大限に確保しつつ，横Gを一定値以下に抑えて安定旋回させるロジックを構築しました．
                             </p>
                             <p>
-                                この物理モデルをベースとして，シミュレータと実機の間にある挙動のギャップを埋めるため，緻密なパラメータチューニングと定量的ログ解析を幾度も重ねました．その結果，<strong style="color: #ff6b6b; display: inline;">車両の安全性を高い次元で担保した上で，周回ラップタイムの大幅な短縮を実現</strong>しました．
+                                この物理モデルをベースとして，シミュレータと実機の間にある挙動のギャップを埋めるため，緻密なパラメータチューニングと定量的ログ解析を幾度も重ねました．その結果，<strong
+                                    style="color: #ff6b6b; display: inline;">車両の安全性を高い次元で担保した上で，周回ラップタイムの大幅な短縮を実現</strong>しました．
                             </p>
                         </div>
                         <p>
@@ -1774,6 +1837,26 @@
                             <a href="https://www.youtube.com/watch?v=_wvVNh3_Axo&t=7842s" target="_blank"
                                 rel="noopener noreferrer">決勝大会公式生配信（YouTube）</a>
                         </p>
+                    </div>
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
+                        <p class="learn-heading"><strong>得られたこと</strong></p>
+                        <div class="box-grid">
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>感覚ではなく，可視化した根拠で議論する</strong><br>
+                                    どこで減速し，どの経路を選ぶべきかは，走行の挙動を眺めるだけでは判断しにくく，実車を走らせられるのは練習日と本番の2日だけでした．経験者の感覚に頼った議論では，経験の浅い後輩は意見を出せません．そこで，横方向の加速度を走行軌道ごとに可視化する評価指標を実装し，チームで共有しました．全員が同じ図と数値を見ながら減速の位置や強さ，経路の選び方を議論できるようになり，練習日に発生したスリップの多くをその日のうちに解決しました．<strong
+                                        style="color: #ff6b6b; display: inline;">感覚ではなく，誰もが見られる形に可視化した根拠があってこそ，議論は実を結ぶ</strong>と学びました．今後も，判断の根拠を可視化してチームで共有し，全員が意見を出せる開発の進め方を実践していきます．
+                                </p>
+                            </div>
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>楽しさが，学ぶ意欲と議論を生む</strong><br>
+                                    私は，<strong
+                                        style="color: #ff6b6b; display: inline;">意欲的に学ぶ原動力は「楽しい」と感じられること</strong>であり，活発な議論は，全員が自分の言葉で意見を出せる土台があってこそ生まれると考えています．コアメンバー4名のうち2名は，自動運転ソフトウェアの開発自体が初めての後輩でした．そこで後輩2名に毎週課題を設定し，その結果をもとに指導しました．課題はLinuxの操作からROS
+                                    2，Autowareへと段階的に進め，小さな「できた」を積み重ねて楽しさを実感できるよう工夫しました．やがて後輩は自ら進んで開発に取り組み，議論にも加わるようになりました．今後も，チームの誰もが楽しみながら成長し，対等に議論できる環境づくりを大切にしていきます．
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1805,6 +1888,22 @@
                                 お使いのブラウザは動画再生に対応していません。
                             </video>
                         </div>
+
+                        <h5 style="color: #555; margin: 20px 0 5px 0; font-size: 0.9rem;">▼
+                            AWSIM上でLiDARの点群（赤）を取得しながら走るmibot</h5>
+                        <div class="screenshots" style="display: block;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/mibot/awsim_lidar-800.webp 800w, images/mibot/awsim_lidar-1550.webp 1550w"
+                                    sizes="(max-width: 900px) 90vw, 600px">
+                                <img src="images/mibot/awsim_lidar-1550.jpg"
+                                    srcset="images/mibot/awsim_lidar-800.jpg 800w, images/mibot/awsim_lidar-1550.jpg 1550w"
+                                    sizes="(max-width: 900px) 90vw, 600px"
+                                    alt="AWSIMの西新宿の街並みで，屋根に搭載したLiDARの点群を赤く表示しながら走行するmibot" width="1550" height="961"
+                                    loading="lazy"
+                                    style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                        </div>
                     </div>
 
                     <div class="project-explain">
@@ -1814,11 +1913,14 @@
                         </p>
                         <p>
                             <strong>開発期間 / 担当範囲</strong><br>
-                            2025年9月公開の技術検証．<strong style="color: #ff6b6b; display: inline;">CADデータの変換からBlenderでのメッシュ最適化，およびUnityへのインポートと物理挙動設定までを一貫して担当</strong>しました．
+                            2024年6月～2025年12月．<br>
+                            2025年9月公開の技術検証．<strong
+                                style="color: #ff6b6b; display: inline;">CADデータの変換からBlenderでのメッシュ最適化，およびUnityへのインポートと物理挙動設定までを一貫して担当</strong>しました．あわせて，Autowareを用いた実車の自動走行開発も担当し，LiDAR，IMU，GNSSの情報をAutowareに取り込んで実車を走らせました．
                         </p>
                         <p>
                             <strong>使用技術・環境</strong><br>
-                            Ubuntu 22.04，Unity 2022.3.36f1，Blender，AWSIM-Labs，Autoware mainブランチ
+                            Ubuntu 22.04，Unity 2022.3.36f1，Blender，AWSIM-Labs，Autoware mainブランチ<br>
+                            ROS 2，C++，LiDAR（Hesai XT32，Livox MID-360），IMU（WitMotion），GNSS（u-blox）
                         </p>
 
                         <p>
@@ -1833,13 +1935,35 @@
                             インポートの過程で直面した，3Dゲーム開発にも共通する高度なトラブルに対し，論理的なデバッグを行いました．物理挙動設定時にWheelColliderの向きがStartと同時に横を向くバグや，メッシュオブジェクトの中心点とピボットの解離によってタイヤが分裂する現象に対し，親オブジェクトの構造の再定義やUnityAdjustPivotによる原点の再配置によって物理演算を正常化させました．
                         </p>
                         <p>
-                            また，高解像度レンダリングパイプライン環境でマテリアルがピンク色になるShaderの不具合に対しても，HDRPのLitシェーダーへの適切なコンバートを行い，<strong style="color: #ff6b6b; display: inline;">実機同様のリアルな視覚表現と正確な車両物理挙動をUnity上に再現</strong>しました．
+                            また，高解像度レンダリングパイプライン環境でマテリアルがピンク色になるShaderの不具合に対しても，HDRPのLitシェーダーへの適切なコンバートを行い，<strong
+                                style="color: #ff6b6b; display: inline;">実機同様のリアルな視覚表現と正確な車両物理挙動をUnity上に再現</strong>しました．
                         </p>
                         <p>
                             <strong>リンク</strong><br>
                             <a href="https://zenn.dev/kg_motors_mibot/articles/8fc7625d5813df" target="_blank"
                                 rel="noopener noreferrer">Zenn技術解説記事：Unityでmibotを動かす！KGモーターズの自動運転開発の裏側</a>
                         </p>
+                    </div>
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
+                        <p class="learn-heading"><strong>得られたこと</strong></p>
+                        <div class="box-grid">
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>センサとソフトを一つのシステムに統合する</strong><br>
+                                    実車には，レーザー測距センサ（LiDAR：Hesai XT32，Livox
+                                    MID-360），慣性計測装置（IMU：WitMotion），衛星測位の受信機（GNSS：u-blox）を搭載し，これらの情報をAutowareに取り込んで自動走行させました．センサの取り付け位置や設定が少しずれるだけで，自己位置の推定から走行まで全体が崩れます．<strong
+                                        style="color: #ff6b6b; display: inline;">計測の精度がシステム全体の性能を決める</strong>ことを，実車を動かす中で実感しました．あわせて，車体を部品に分けてシミュレータに組み込み，ハードとソフトを一つのシステムとして扱う難しさと面白さを学びました．この視点は，投影の効果を三次元形状復元で計測して検証する現在の研究にも活きています．今後も，計測の質からシステム全体の性能を高める開発に取り組みます．
+                                </p>
+                            </div>
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>Sim-to-Realのギャップと向き合う</strong><br>
+                                    シミュレータ上で正しく動いても，実車の挙動とは一致しません．ここで扱ったAWSIMとAutowareはその後の自動運転AIチャレンジでも開発の基盤となり，練習日の実車走行では，シミュレータより多くのスリップとしてこのギャップが現れました．人手でパラメータを合わせ込むだけでなく，<strong
+                                        style="color: #ff6b6b; display: inline;">現実のデータから環境の振る舞いそのものを学習できないか</strong>．この問題意識が，<a
+                                        href="#pj-worldmodel">世界モデルを用いたロボット制御</a>に取り組むきっかけになりました．今後も，シミュレーションと現実の差を埋める技術で，実機を確実に動かす開発に挑戦していきます．
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1874,11 +1998,13 @@
                     <div class="project-explain">
                         <p>
                             <strong>研究概要</strong><br>
-                            小型四足歩行ロボットであるMiniPupper1を用い、Linux環境におけるROS2を用いたシステムを構築しました．ユーザーの音声入力をトリガーとして、<strong style="color: #ff6b6b; display: inline;">LLMによる行動決定と表情生成AIプロンプトエンジニアリングを統合した自律対話システム</strong>を個人開発しました．
+                            小型四足歩行ロボットであるMiniPupper1を用い、Linux環境におけるROS2を用いたシステムを構築しました．ユーザーの音声入力をトリガーとして、<strong
+                                style="color: #ff6b6b; display: inline;">LLMによる行動決定と表情生成AIプロンプトエンジニアリングを統合した自律対話システム</strong>を個人開発しました．
                         </p>
                         <p>
                             <strong>開発期間 / 役割</strong><br>
-                            2023年7月から2024年1月の約半年間．<strong style="color: #ff6b6b; display: inline;">企画立案，予算運用，技術実装，成果報告までを1名で一貫して担当</strong>しました．
+                            2023年7月から2024年1月の約半年間．<strong
+                                style="color: #ff6b6b; display: inline;">企画立案，予算運用，技術実装，成果報告までを1名で一貫して担当</strong>しました．
                         </p>
                         <p>
                             <strong>研究背景および動機</strong><br>
@@ -1886,13 +2012,33 @@
                         </p>
                         <p>
                             <strong>エンジニアとしての抱負と得られたマインドセット</strong><br>
-                            実機が駆動音を立てて思い通りに動いた瞬間から，実機制御の奥深さを学びました．同時に，どれほどアルゴリズムを改良しても物理的制約の前には限界があることを知り，<strong style="color: #ff6b6b; display: inline;">ソフトとハードの両面を横断的に捉えられる人材になりたい</strong>という強い意識が芽生えました．また，思い通りに動かないエラーすらも，理想と現実のギャップを埋めるための「未知なる挙動の発見」と捉え，失敗をプロセスとして楽しむ心の余裕を培いました．この経験は，正解のない技術課題に挑み続ける現在の研究活動において，大きな支えとなっています．
+                            実機が駆動音を立てて思い通りに動いた瞬間から，実機制御の奥深さを学びました．同時に，どれほどアルゴリズムを改良しても物理的制約の前には限界があることを知り，<strong
+                                style="color: #ff6b6b; display: inline;">ソフトとハードの両面を横断的に捉えられる人材になりたい</strong>という強い意識が芽生えました．また，思い通りに動かないエラーすらも，理想と現実のギャップを埋めるための「未知なる挙動の発見」と捉え，失敗をプロセスとして楽しむ心の余裕を培いました．この経験は，正解のない技術課題に挑み続ける現在の研究活動において，大きな支えとなっています．
                         </p>
                         <p>
                             <strong>リンク</strong><br>
                             <a href="https://zenn.dev/banban1029/articles/171ae7bb341897" target="_blank"
                                 rel="noopener noreferrer">Zenn技術解説記事：はじめての犬型ロボット制御奮闘記</a>
                         </p>
+                    </div>
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
+                        <p class="learn-heading"><strong>得られたこと</strong></p>
+                        <div class="box-grid">
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>ソフトとハードを横断して捉える</strong><br>
+                                    研究室配属を待たず，学部2年生のうちから自分で課題を立てて研究に挑戦したいと考え，大阪大学の自主研究奨励事業に応募しました．Linuxも初めての状態で組み立てた実機では，シミュレータ（Gazebo）では動いても，モーターのトルク不足で脚が上がらず，配線の接触不良で突然止まることもありました．早い時期に，物理的な制約はアルゴリズムだけでは越えられないと知り，以来，<strong
+                                        style="color: #ff6b6b; display: inline;">研究には必ずハードウェアを組み込む</strong>と決めました．画面の中で完結させず，実際に手に取れる形にしてこそ，使う人に価値を届け，感動を生み出せると考えるからです．この姿勢は，投影と微小振動を同期させる現在の研究につながっています．今後も，ソフトとハードの両面から課題の本質を捉え，実機で確実に動くものづくりに取り組みます．
+                                </p>
+                            </div>
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>失敗を楽しみ，粘り強く向き合う</strong><br>
+                                    原点は，実家の愛犬に何度も救われた経験から，人を癒やすロボットを自分の手で動かしたいと考えたことです．しかし当時はPCもほとんど触ったことがなく，version1の機体にversion2用のOSイメージ（ROS環境を含む起動用ファイル一式）を書き込んでいたことに気づかないまま，実機を起動できないエラーに約1か月悩みました．原因を突き止めたときの興奮と，「お手」の姿勢をとった瞬間の感動から，<strong
+                                        style="color: #ff6b6b; display: inline;">うまくいかない状態は理想と現実の差を埋めるための対話であり，「未知の挙動の発見」</strong>なのだと気づきました．この失敗を楽しむ姿勢は，正解のない研究課題に挑む今の支えです．今後も，試行錯誤そのものを楽しみながら，粘り強くものづくりに向き合っていきます．
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1990,7 +2136,7 @@
 
                         <p>
                             <strong>背景・動機</strong><br>
-                            観客の心を動かし，明日を生きる希望となる演舞をしたい．その一心で，3年間よさこいに挑戦しました．活気に満ちた空間を創れた証として，関西最大規模の「こいや祭り」での決勝進出を目標に掲げました．
+                            観客の心を動かし，明日を生きる希望となる演舞をしたい．見てくれた人の心を少しでも明るくしたい．その一心で，3年間よさこいに挑戦しました．活気に満ちた空間を創れた証として，関西最大規模の「こいや祭り」での決勝進出を目標に掲げました．
                         </p>
 
                         <p>
@@ -2069,6 +2215,25 @@
                         </figure>
                     </div>
                 </div>
+                <div class="project-explain project-explain-wide" style="text-wrap: pretty; margin-top: 30px;">
+                    <p class="learn-heading"><strong>得られたこと</strong></p>
+                    <div class="box-grid">
+                        <div class="highlight-box">
+                            <p>
+                                <strong>仲間と観客，両方の心に感動を届ける</strong><br>
+                                目指したのは，観客だけでなく，共に踊る仲間の心まで動かすことでした．広報として発信を統括し，メンバー一人ひとりの熱量を引き出して気持ちを一つにしたことで，100人規模のチームが同じ方向を向きました．仲間と観客が同じ感動を分かち合えた演舞は，こいや祭りでの決勝進出と優秀賞につながりました．<strong
+                                    style="color: #ff6b6b; display: inline;">人の心を動かすことこそが，一人ひとりの主体性を生み，チームの力を最大限に引き出す</strong>と学びました．今後もチームで何かをつくるときは，メンバーの心が動く目標や発信を大切にし，一人ひとりの力を引き出していきます．
+                            </p>
+                        </div>
+                        <div class="highlight-box">
+                            <p>
+                                <strong>人起点で，心を動かす体験をつくる</strong><br>
+                                広報では，自分が作りたい表現を押し通すのではなく，見る人に何がどう伝わるかを一つずつ確かめながら映像や投稿をつくりました．観客には演舞の迫力が，仲間には自分たちの熱量が届くよう，それぞれの目線に立って伝え方を考えたことで，発信が仲間の一体感にもつながりました．この経験から，人の心を動かすには，<strong
+                                    style="color: #ff6b6b; display: inline;">受け手の目線に徹底的に立つことが欠かせない</strong>と学びました．今後はこの人起点の姿勢を自身のXR研究とものづくりの軸に据え，ユーザーの感情の動きを定量・定性の両面から捉えて，誰もが笑顔になる体験を設計していきます．
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2081,7 +2246,8 @@
                     <li>
                         <picture>
                             <source type="image/webp" srcset="images/ucdavis/tl_certificate.webp">
-                            <img src="images/ucdavis/tl_certificate.jpg" alt="UC Davisの修了証を手に笑う田原万丈" width="640" height="480" loading="lazy">
+                            <img src="images/ucdavis/tl_certificate.jpg" alt="UC Davisの修了証を手に笑う田原万丈" width="640"
+                                height="480" loading="lazy">
                         </picture>
                         <span class="ucd-step">
                             <span class="ucd-when">2025年8月～9月</span>
@@ -2092,7 +2258,8 @@
                     <li>
                         <picture>
                             <source type="image/webp" srcset="images/ucdavis/tl_poster.webp">
-                            <img src="images/ucdavis/tl_poster.jpg" alt="自動運転に関するインタビュー結果をまとめた手描きのポスター" width="640" height="480" loading="lazy">
+                            <img src="images/ucdavis/tl_poster.jpg" alt="自動運転に関するインタビュー結果をまとめた手描きのポスター" width="640"
+                                height="480" loading="lazy">
                         </picture>
                         <span class="ucd-step">
                             <span class="ucd-when">研修中</span>
@@ -2103,7 +2270,9 @@
                     <li>
                         <picture>
                             <source type="image/webp" srcset="images/ucdavis/tl_stanford.webp">
-                            <img src="images/ucdavis/tl_stanford.jpg" alt="Stanford大のGordon Wetzstein教授の研究室で，Virtual Boyを体験する田原万丈" width="640" height="480" loading="lazy">
+                            <img src="images/ucdavis/tl_stanford.jpg"
+                                alt="Stanford大のGordon Wetzstein教授の研究室で，Virtual Boyを体験する田原万丈" width="640" height="480"
+                                loading="lazy">
                         </picture>
                         <span class="ucd-step">
                             <span class="ucd-when">研修中</span>
@@ -2114,7 +2283,9 @@
                     <li>
                         <picture>
                             <source type="image/webp" srcset="images/ucdavis/tl_coffee.webp">
-                            <img src="images/ucdavis/tl_coffee.jpg" alt="教科書「The Design of Coffee: An Engineering Approach」の表紙" width="640" height="480" loading="lazy">
+                            <img src="images/ucdavis/tl_coffee.jpg"
+                                alt="教科書「The Design of Coffee: An Engineering Approach」の表紙" width="640" height="480"
+                                loading="lazy">
                         </picture>
                         <span class="ucd-step">
                             <span class="ucd-when">2025年秋～冬</span>
@@ -2135,9 +2306,12 @@
                                         sizes="(max-width: 900px) 90vw, 600px">
                                     <img src="images/ucdavis/friends-lg.jpg"
                                         srcset="images/ucdavis/friends-sm.jpg 640w, images/ucdavis/friends-lg.jpg 1280w"
-                                        sizes="(max-width: 900px) 90vw, 600px" alt="自動運転の現地調査でインタビューに協力してくれた人たちと田原万丈の写真のコラージュ" width="1280" height="960" loading="lazy">
+                                        sizes="(max-width: 900px) 90vw, 600px"
+                                        alt="自動運転の現地調査でインタビューに協力してくれた人たちと田原万丈の写真のコラージュ" width="1280" height="960"
+                                        loading="lazy">
                                 </picture>
-                                <figcaption><strong>インタビューに協力してくれた人たち</strong>自動運転の現地調査で，一人ひとりが自分の意見をじっくり語ってくれた（掲載許可済み）．</figcaption>
+                                <figcaption><strong>インタビューに協力してくれた人たち</strong>自動運転の現地調査で，一人ひとりが自分の意見をじっくり語ってくれた（掲載許可済み）．
+                                </figcaption>
                             </figure>
                         </div>
 
@@ -2149,7 +2323,10 @@
                                     sizes="(max-width: 900px) 90vw, 600px">
                                 <img src="images/ucdavis/stanford_virtualboy-lg.jpg"
                                     srcset="images/ucdavis/stanford_virtualboy-sm.jpg 640w, images/ucdavis/stanford_virtualboy-lg.jpg 1280w"
-                                    sizes="(max-width: 900px) 90vw, 600px" alt="Gordon Wetzstein教授の研究室で，任天堂のVirtual Boyを体験する田原万丈" width="1280" height="744" loading="lazy" style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                                    sizes="(max-width: 900px) 90vw, 600px"
+                                    alt="Gordon Wetzstein教授の研究室で，任天堂のVirtual Boyを体験する田原万丈" width="1280" height="744"
+                                    loading="lazy"
+                                    style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
                             </picture>
                         </div>
 
@@ -2166,8 +2343,10 @@
                                     width="960" height="898" loading="lazy"
                                     style="width: 100%; max-width: 336px; height: auto; display: block; margin: 0 auto;">
                             </picture>
-                            <figcaption style="margin-top: 6px; font-size: 0.8rem; color: #666; text-align: center; text-wrap: pretty;">
-                                コーヒー抽出の管理図（Coffee Brewing Control Chart）．横軸が抽出収率，縦軸が濃度（TDS），斜線が水と豆の比．出典：<a href="#ucd-ref-4" style="text-decoration: none;">[4]</a>（講義資料より）
+                            <figcaption
+                                style="margin-top: 6px; font-size: 0.8rem; color: #666; text-align: center; text-wrap: pretty;">
+                                コーヒー抽出の管理図（Coffee Brewing Control Chart）．横軸が抽出収率，縦軸が濃度（TDS），斜線が水と豆の比．出典：<a
+                                    href="#ucd-ref-4" style="text-decoration: none;">[4]</a>（講義資料より）
                             </figcaption>
                         </figure>
 
@@ -2180,9 +2359,12 @@
                                         sizes="(max-width: 900px) 45vw, 290px">
                                     <img src="images/ucdavis/cube_club-lg.jpg"
                                         srcset="images/ucdavis/cube_club-sm.jpg 640w, images/ucdavis/cube_club-lg.jpg 1280w"
-                                        sizes="(max-width: 900px) 45vw, 290px" alt="ルービックキューブを手にDavis Cube Clubの友人と笑う田原万丈" width="1280" height="960" loading="lazy">
+                                        sizes="(max-width: 900px) 45vw, 290px"
+                                        alt="ルービックキューブを手にDavis Cube Clubの友人と笑う田原万丈" width="1280" height="960"
+                                        loading="lazy">
                                 </picture>
-                                <figcaption><strong>Davis Cube Club の仲間と</strong>ルービックキューブをきっかけに，毎週集まって遊ぶ仲間ができた．</figcaption>
+                                <figcaption><strong>Davis Cube Club の仲間と</strong>ルービックキューブをきっかけに，毎週集まって遊ぶ仲間ができた．
+                                </figcaption>
                             </figure>
                             <figure>
                                 <picture>
@@ -2191,9 +2373,12 @@
                                         sizes="(max-width: 900px) 45vw, 290px">
                                     <img src="images/ucdavis/sacramento_couple-lg.jpg"
                                         srcset="images/ucdavis/sacramento_couple-sm.jpg 640w, images/ucdavis/sacramento_couple-lg.jpg 1179w"
-                                        sizes="(max-width: 900px) 45vw, 290px" alt="サクラメントで助けてくれた現地のカップルと田原万丈" width="1179" height="860" loading="lazy">
+                                        sizes="(max-width: 900px) 45vw, 290px" alt="サクラメントで助けてくれた現地のカップルと田原万丈"
+                                        width="1179" height="860" loading="lazy">
                                 </picture>
-                                <figcaption><strong>サクラメントで出会った二人</strong>困っていたところに声をかけ，親身に助けてくれた現地のカップル．人の温かさに触れた忘れられない出会い．</figcaption>
+                                <figcaption>
+                                    <strong>サクラメントで出会った二人</strong>困っていたところに声をかけ，親身に助けてくれた現地のカップル．人の温かさに触れた忘れられない出会い．
+                                </figcaption>
                             </figure>
                         </div>
                     </div>
@@ -2201,29 +2386,44 @@
                     <div class="project-explain" style="text-wrap: pretty;">
                         <p>
                             <strong>概要</strong><br>
-                            大阪大学の海外研修プログラム「2025 Summer Challenge Program A」で，米国カリフォルニア大学デービス校（UC Davis）に5週間滞在し，科学技術英語のコースを修了しました．現地では自動運転の調査と研究現場の訪問を行い，帰国後はUC Davis化学工学科のKuhl教授によるコーヒー科学の集中講義を受講しました．
+                            大阪大学の海外研修プログラム「2025 Summer Challenge Program A」で，米国カリフォルニア大学デービス校（UC
+                            Davis）に5週間滞在し，科学技術英語のコースを修了しました．現地では自動運転の調査と研究現場の訪問を行い，帰国後はUC
+                            Davis化学工学科のKuhl教授によるコーヒー科学の集中講義を受講しました．
                         </p>
                         <p>
                             <strong>目的</strong><br>
-                            国際的な場で活躍するために，自分に足りないものを見つけるのが目的でした．UC Davisは日本で学ぶ機会の少ないコーヒー科学で知られ，趣味のコーヒーを科学として学べる点にも惹かれました．
+                            国際的な場で活躍するために，自分に足りないものを見つけるのが目的でした．UC
+                            Davisは日本で学ぶ機会の少ないコーヒー科学で知られ，趣味のコーヒーを科学として学べる点にも惹かれました．
                         </p>
                         <p>
                             <strong>自動運転の現地調査</strong><br>
-                            日本の中だけでは見えない視点を得ることも，足りないものを探す目的の一つでした．日本で自動運転の車両実装に携わり，社会実装の難しさを知っていた私は，サンフランシスコでWaymoが当たり前に走る光景に驚きました．自動運転が日常にある人々はこの技術をどう受け止めているのか．それを知るため，<strong style="color: #ff6b6b; display: inline;">現地の10人に10問のインタビューを行い，1人あたり平均20分以上議論</strong>しました．
+                            日本の中だけでは見えない視点を得ることも，足りないものを探す目的の一つでした．日本で自動運転の車両実装に携わり，社会実装の難しさを知っていた私は，サンフランシスコでWaymoが当たり前に走る光景に驚きました．自動運転が日常にある人々はこの技術をどう受け止めているのか．それを知るため，<strong
+                                style="color: #ff6b6b; display: inline;">現地の10人に10問のインタビューを行い，1人あたり平均20分以上議論</strong>しました．
                         </p>
                         <p>
-                            日本でも，同様のインタビューをしたことがあります．そのときは「すごそう」という漠然とした感想が多く，自分の意見を持つ人はわずかでした．一方，米国では一人ひとりが明確な意見を持っていました．特に「法整備は普及の妨げではなく，安全性を高めて普及を後押しする」という考え方は新鮮でした．結果をまとめたポスターは，<strong style="color: #ff6b6b; display: inline;">UC Davisの教員4名全員から高い評価</strong>を受けました．
+                            日本でも，同様のインタビューをしたことがあります．そのときは「すごそう」という漠然とした感想が多く，自分の意見を持つ人はわずかでした．一方，米国では一人ひとりが明確な意見を持っていました．特に「法整備は普及の妨げではなく，安全性を高めて普及を後押しする」という考え方は新鮮でした．結果をまとめたポスターは，<strong
+                                style="color: #ff6b6b; display: inline;">UC Davisの教員4名全員から高い評価</strong>を受けました．
                         </p>
                         <p>
                             <strong>Stanford大 Gordon Wetzstein Labの訪問</strong><br>
-                            私の研究と同じ投影・ディスプレイの分野をリードする，Gordon Wetzstein教授の研究室を訪問しました．同研究室は，ライトフィールド投影<a href="#ucd-ref-1" style="text-decoration: none;">[1]</a>やNeural Holography<a href="#ucd-ref-2" style="text-decoration: none;">[2]</a>，眼鏡型のホログラフィックVRディスプレイ<a href="#ucd-ref-3" style="text-decoration: none;">[3]</a>など，光学と計算を組み合わせた表示技術で知られています．高解像度フルカラーのホログラムディスプレイの試作機や，Virtual Boyのような初期のVR機器を体験し，<strong style="color: #ff6b6b; display: inline;">投影で質感を表現する自分の研究への意欲を強く刺激</strong>されました．
+                            私の研究と同じ投影・ディスプレイの分野をリードする，Gordon Wetzstein教授の研究室を訪問しました．同研究室は，ライトフィールド投影<a href="#ucd-ref-1"
+                                style="text-decoration: none;">[1]</a>やNeural Holography<a href="#ucd-ref-2"
+                                style="text-decoration: none;">[2]</a>，眼鏡型のホログラフィックVRディスプレイ<a href="#ucd-ref-3"
+                                style="text-decoration: none;">[3]</a>など，光学と計算を組み合わせた表示技術で知られています．高解像度フルカラーのホログラムディスプレイの試作機や，Virtual
+                            Boyのような初期のVR機器を体験し，<strong
+                                style="color: #ff6b6b; display: inline;">投影で質感を表現する自分の研究への意欲を強く刺激</strong>されました．
                         </p>
                         <p>
                             <strong>Science of Coffee：UC Davisから阪大へ</strong><br>
-                            Tonya Kuhl教授は，UC Davis化学工学科でバイオ分野の化学工学を専門とする研究者で，UC Davisの人気講義「The Design of Coffee」を担当しています．研修中にこの講義を現地で受け，コーヒー研究所も見学しました．
+                            Tonya Kuhl教授は，UC Davis化学工学科でバイオ分野の化学工学を専門とする研究者で，UC Davisの人気講義「The Design of
+                            Coffee」を担当しています．研修中にこの講義を現地で受け，コーヒー研究所も見学しました．
                         </p>
                         <p>
-                            帰国後に大阪大学で受講した集中講義では，コーヒーの味を数値で捉える方法を学びました．抽出液の濃さ（TDS）と，豆から溶け出した成分の割合（抽出収率）を測ると，味は図のように「Sour &amp; Citrus」「Bitter &amp; Roasted」「Sweet」「Tea-like」「Classic Standard」の5つの領域に定量的に分けられます．さらに2つの値は，水と豆の比（Brew Ratio）と物質収支で結ばれているため，狙った味に向けて淹れ方を設計できます．この受講で単位と<strong style="color: #ff6b6b; display: inline;">Σグローバルリーダー賞</strong>を得ました．
+                            帰国後に大阪大学で受講した集中講義では，コーヒーの味を数値で捉える方法を学びました．抽出液の濃さ（TDS）と，豆から溶け出した成分の割合（抽出収率）を測ると，味は図のように「Sour
+                            &amp; Citrus」「Bitter &amp; Roasted」「Sweet」「Tea-like」「Classic
+                            Standard」の5つの領域に定量的に分けられます．さらに2つの値は，水と豆の比（Brew
+                            Ratio）と物質収支で結ばれているため，狙った味に向けて淹れ方を設計できます．この受講で単位と<strong
+                                style="color: #ff6b6b; display: inline;">Σグローバルリーダー賞</strong>を得ました．
                         </p>
                         <p>
                             <strong>期間</strong><br>
@@ -2233,26 +2433,33 @@
                         <p>
                             <strong>受講科目</strong><br>
                             Science of Coffee: Past, Present, and Future（Tonya Kuhl教授）<br>
-                            English for Science and Technology（Pronunciation，Hot Topics in STEM，Entrepreneurship，Research Project）
+                            English for Science and Technology（Pronunciation，Hot Topics in
+                            STEM，Entrepreneurship，Research Project）
                         </p>
                     </div>
 
                     <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
-                        <p style="margin-bottom: 10px;"><strong>得られたこと</strong></p>
+                        <p class="learn-heading"><strong>得られたこと</strong></p>
                         <div class="box-grid">
                             <div class="highlight-box">
                                 <p>
                                     <strong>諦めずに動けば道は開ける</strong><br>
-                                    授業だけでは，教科書どおりの英語しか身につかない．現地の生きた英語や価値観に触れるには，学生と日常を共にするのが一番だと考え，サークルへの参加を目標にしていました．しかし夏季は，ロボットや電気自動車のサークルが活動休止中でした．それでも探し続け，工学部棟の掲示板で見つけたのが，高校時代に熱中したルービックキューブのサークルです．「今は活動していない」という返事にも，仲間に入りたいと重ねて伝えると，メンバーの一人が急遽ミーティングを開いてくれました．以後は毎週集まり，帰国までに5人の仲間ができました．若者ならではの言い回しや距離の縮め方など，授業では得られない学びがあり，行動し続ければ道は開けると身をもって知りました．
+                                    授業だけでは，教科書どおりの英語しか身につかない．現地の生きた英語や価値観に触れるには，学生と日常を共にするのが一番だと考え，サークルへの参加を目標にしていました．しかし夏季は，ロボットや電気自動車のサークルが活動休止中でした．それでも探し続け，工学部棟の掲示板で見つけたのが，高校時代に熱中したルービックキューブのサークルです．「今は活動していない」という返事にも，仲間に入りたいと重ねて伝えると，メンバーの一人が急遽ミーティングを開いてくれました．以後は毎週集まり，帰国までに5人の仲間ができました．若者ならではの言い回しや距離の縮め方など，授業では得られない学びがあり，<strong
+                                        style="color: #ff6b6b; display: inline;">行動し続ければ道は開ける</strong>と身をもって知りました．今後も，困難な状況でこそ自ら動いて周囲を巻き込み，道を切り開いていきます．
                                 </p>
                             </div>
                             <div class="highlight-box">
                                 <p>
                                     <strong>留学の目的から，国際会議の舞台へ</strong><br>
-                                    留学で得たものは，自信と課題の二つです．英語が完璧でなくても，熱意を持って伝えれば相手は真剣に耳を傾けてくれ，議論は深まっていく．自動運転の現地調査で1人と20分以上語り合えたとき，Cube Clubの仲間に迎え入れてもらえたとき，そう心から実感しました．言葉の壁を前にしても自分から飛び込んでいける積極性と，簡単には諦めない粘り強さ．それが自分の強みだと気づけたことが，何よりの自信です．一方で，ネイティブ同士の速い議論についていく力と，英語での表現の幅が足りないことも痛感しました．
+                                    留学で得たものは，自信と課題の二つです．英語が完璧でなくても，熱意を持って伝えれば相手は真剣に耳を傾けてくれ，議論は深まっていく．自動運転の現地調査で1人と20分以上語り合えたとき，Cube
+                                    Clubの仲間に迎え入れてもらえたとき，そう心から実感しました．<strong
+                                        style="color: #ff6b6b; display: inline;">言葉の壁を前にしても自分から飛び込んでいける積極性と，簡単には諦めない粘り強さ</strong>．それが自分の強みだと気づけたことが，何よりの自信です．一方で，ネイティブ同士の速い議論についていく力と，英語での表現の幅が足りないことも痛感しました．
                                 </p>
                                 <p>
-                                    帰国後は英語に触れる時間を増やして課題を補いながら，Stanfordで刺激を受けた投影による質感表現の研究を進めました．そして2026年3月に<a href="#awards">Σグローバルリーダー賞</a>を受賞し，1年後の<a href="#pj-siggraphasia">SIGGRAPH Asia 2026では，英語でのポスター発表</a>とStudent Volunteerを果たしました．
+                                    帰国後は英語に触れる時間を増やし課題を補いながら，Stanfordで刺激を受けた投影による質感表現の研究を進めました．そして2026年3月に<a
+                                        href="#awards">Σグローバルリーダー賞</a>を受賞し，翌年の<a href="#pj-siggraphasia">SIGGRAPH Asia
+                                        2026では，英語でのポスター発表</a>とStudent
+                                    Volunteerを果たしました．今後も国際的な場で積極的に発信し，世界の研究者と議論を重ねていきます．
                                 </p>
                             </div>
                         </div>
@@ -2267,18 +2474,28 @@
                         <p>
                             <strong>リンク</strong><br>
                             <a href="https://www.miraikikin.osaka-u.ac.jp/express_gratitude/message30" target="_blank"
-                                rel="noopener noreferrer">大阪大学未来基金：支援を受けた学生からの感謝のメッセージ（2025 Summer Challenge Program A）</a><br>
+                                rel="noopener noreferrer">大阪大学未来基金：支援を受けた学生からの感謝のメッセージ（2025 Summer Challenge Program
+                                A）</a><br>
                             <a href="https://www.osaka-u.ac.jp/en/international/action/uc_uceap_osaka_office/tokubetsu/intensive_courses"
-                                target="_blank" rel="noopener noreferrer">大阪大学：UC Davis Kuhl教授による集中講義「Science of Coffee」の案内</a><br>
+                                target="_blank" rel="noopener noreferrer">大阪大学：UC Davis Kuhl教授による集中講義「Science of
+                                Coffee」の案内</a><br>
                             <a href="https://www.computationalimaging.org/" target="_blank"
                                 rel="noopener noreferrer">Stanford Computational Imaging Lab（Gordon Wetzstein教授）</a>
                         </p>
                         <p class="wm-refs">
                             <strong>参考文献</strong><br>
-                            <span id="ucd-ref-1">[1] M. Hirsch, G. Wetzstein, and R. Raskar, "A Compressive Light Field Projection System," ACM Trans. Graph. (Proc. SIGGRAPH), vol. 33, no. 4, 2014.</span><br>
-                            <span id="ucd-ref-2">[2] Y. Peng, S. Choi, N. Padmanaban, and G. Wetzstein, "Neural Holography with Camera-in-the-loop Training," ACM Trans. Graph. (Proc. SIGGRAPH Asia), vol. 39, no. 6, 2020.</span><br>
-                            <span id="ucd-ref-3">[3] J. Kim, M. Gopakumar, S. Choi, Y. Peng, W. Lopes, and G. Wetzstein, "Holographic Glasses for Virtual Reality," Proc. ACM SIGGRAPH, 2022.</span><br>
-                            <span id="ucd-ref-4">[4] J.-X. Guinard, S. Frost, M. Batali, A. Cotter, L. X. Lim, and W. D. Ristenpart, "A new Coffee Brewing Control Chart relating sensory properties and consumer liking to brew strength, extraction yield, and brew ratio," Journal of Food Science, vol. 88, no. 5, pp. 2168–2177, 2023, <a href="https://doi.org/10.1111/1750-3841.16531" target="_blank" rel="noopener noreferrer">doi:10.1111/1750-3841.16531</a>.</span>
+                            <span id="ucd-ref-1">[1] M. Hirsch, G. Wetzstein, and R. Raskar, "A Compressive Light Field
+                                Projection System," ACM Trans. Graph. (Proc. SIGGRAPH), vol. 33, no. 4, 2014.</span><br>
+                            <span id="ucd-ref-2">[2] Y. Peng, S. Choi, N. Padmanaban, and G. Wetzstein, "Neural
+                                Holography with Camera-in-the-loop Training," ACM Trans. Graph. (Proc. SIGGRAPH Asia),
+                                vol. 39, no. 6, 2020.</span><br>
+                            <span id="ucd-ref-3">[3] J. Kim, M. Gopakumar, S. Choi, Y. Peng, W. Lopes, and G. Wetzstein,
+                                "Holographic Glasses for Virtual Reality," Proc. ACM SIGGRAPH, 2022.</span><br>
+                            <span id="ucd-ref-4">[4] J.-X. Guinard, S. Frost, M. Batali, A. Cotter, L. X. Lim, and W. D.
+                                Ristenpart, "A new Coffee Brewing Control Chart relating sensory properties and consumer
+                                liking to brew strength, extraction yield, and brew ratio," Journal of Food Science,
+                                vol. 88, no. 5, pp. 2168–2177, 2023, <a href="https://doi.org/10.1111/1750-3841.16531"
+                                    target="_blank" rel="noopener noreferrer">doi:10.1111/1750-3841.16531</a>.</span>
                         </p>
                     </div>
                 </div>
@@ -2385,6 +2602,25 @@
                                 style="white-space: nowrap;">OAK-D-Lite</span>，虫眼鏡型のデバイスには<span
                                 style="white-space: nowrap;">M5StickC&nbsp;Plus</span>を用いています．</p>
                         <p><strong>開発期間</strong><br>2025年4月～5月</p>
+                    </div>
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
+                        <p class="learn-heading"><strong>得られたこと</strong></p>
+                        <div class="box-grid">
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>道具の意味から，操作を設計する</strong><br>
+                                    操作を考えるときは，新しいサインを決めるのではなく，現実の道具と動作の意味から逆算しました．このゲームでは，シャッフルの途中でカップを見失ったとき，中に隠れた番号を確かめる手段が欲しくなります．虫眼鏡は「覗き込んで，見えないものを見る」道具です．そこで3Dプリンタで虫眼鏡型のデバイスをつくり，傾きでカーソルを動かし，握った手の形でカップの中を見通す「透視」を発動させました．遊んだ研究室のメンバーからも「虫眼鏡で覗くのが直感的」という声が上がり，<strong
+                                        style="color: #ff6b6b; display: inline;">道具の意味と操作が一致していれば，説明がなくても人は迷わず使える</strong>と学びました．今後も，人が自然にとる動作を起点に，説明のいらないインタフェースを設計していきます．
+                                </p>
+                            </div>
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>遊ぶ人の反応から，作品の価値を知る</strong><br>
+                                    完成したゲームは，研究室の新歓イベント「WelcomeRace2025」で，研究室のメンバー約20人に遊んでもらい，楽しんでもらえました．自分のアイデアが形になり，目の前の人を楽しませる瞬間に立ち会えたことは大きな喜びでした．同時に，<strong
+                                        style="color: #ff6b6b; display: inline;">作品の価値を決めるのは，作り手の想定ではなく遊ぶ人の反応</strong>だと実感しました．操作が直感的かどうかは，作り手がいくら考えても確かめられず，初めて触れる人が説明なしに使えて初めて証明されるからです．さらに，遊ぶ様子をすぐそばで観察する中で，操作が直感的であるほど，プレイヤーは操作に気を取られず，カップを追う遊びそのものに没頭できることにも気づきました．今後も，使う人の反応を確かめながら，ものづくりを磨いていきます．
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
