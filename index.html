@@ -764,6 +764,139 @@
             }
         }
 
+        /* ===== 留学：画像付きタイムラインと交流写真 ===== */
+        .ucd-timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 25px 0 10px;
+            padding: 0;
+            list-style: none;
+            counter-reset: ucd-step;
+        }
+
+        .ucd-timeline li {
+            position: relative;
+            background: #fdfdfd;
+            border-radius: 8px;
+            overflow: hidden;
+            counter-increment: ucd-step;
+        }
+
+        .ucd-timeline li:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: -14px;
+            top: 34%;
+            border: 7px solid transparent;
+            border-left: 9px solid #00439c;
+            z-index: 1;
+        }
+
+        .ucd-timeline img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .ucd-timeline .ucd-step {
+            display: block;
+            padding: 10px 12px 12px;
+        }
+
+        .ucd-timeline .ucd-when {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #00439c;
+            letter-spacing: 0.04em;
+        }
+
+        .ucd-timeline .ucd-when::before {
+            content: counter(ucd-step) ". ";
+        }
+
+        .ucd-timeline .ucd-what {
+            display: block;
+            margin: 2px 0 4px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .ucd-timeline .ucd-note {
+            display: block;
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.6;
+            text-wrap: pretty;
+        }
+
+        .ucd-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin: 0;
+        }
+
+        .ucd-gallery .ucd-wide {
+            grid-column: 1 / -1;
+        }
+
+        .ucd-gallery figure {
+            margin: 0;
+        }
+
+        .ucd-gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        /* 他のプロジェクトの画像（.screenshots img）と同じく，ホバーで少し拡大する */
+        .ucd-gallery img,
+        .ucd-zoom img {
+            border: 1px solid #e5e5e5;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .ucd-gallery img:hover,
+        .ucd-zoom img:hover {
+            transform: scale(1.03);
+            border-color: #0072ce;
+        }
+
+        .ucd-gallery figcaption {
+            margin-top: 6px;
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.6;
+            text-wrap: pretty;
+        }
+
+        .ucd-gallery figcaption strong {
+            display: block;
+            color: #111;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 900px) {
+            .ucd-timeline {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .ucd-timeline li::after {
+                display: none;
+            }
+
+        }
+
         /* 縦長動画（スマートフォン撮影）は幅を抑えて中央に置く */
         .media-video-portrait {
             max-width: 432px;
@@ -1070,6 +1203,8 @@
                             Graphics，<br>CV，質感科学，レイトレーシング，自動運転，世界基盤モデル，AI，Robotics</dd>
                         <dt>長期インターン歴</dt>
                         <dd>KGモーターズ株式会社（1年半, ~2025.12），株式会社松尾研究所（1年, ~2026.05）</dd>
+                        <dt>留学先</dt>
+                        <dd>University of California, Davis : Chemical Engineering（2025.08～09，5週間）</dd>
                         <dt>Student Volunteer</dt>
                         <dd>SIGGRAPH Asia 2026（Selected），IEEE AIxVR 2026</dd>
                     </dl>
@@ -1208,7 +1343,7 @@
                         </p>
                         <p>
                             <strong>Σグローバルリーダー賞</strong><br>
-                            大阪大学基礎工学部，夏の海外留学プログラムでの成果．
+                            大阪大学，<a href="#pj-ucdavis">UC Davisでの研修と集中講義の受講</a>による成果．
                         </p>
                     </div>
                 </div>
@@ -1221,7 +1356,7 @@
         <div class="pj-carousel" data-interval="3000" aria-roledescription="carousel" aria-label="プロジェクト一覧">
             <div class="pj-viewport">
                 <ul class="pj-track">
-                    <li class="pj-slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 7">
+                    <li class="pj-slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 8">
                         <a href="#pj-siggraphasia">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/siggraphasia.webp">
@@ -1231,7 +1366,7 @@
                             <p class="pj-sub">ポスター発表 / Student Volunteer</p>
                         </a>
                     </li>
-                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="2 / 7">
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="2 / 8">
                         <a href="#pj-worldmodel">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/worldmodel.webp">
@@ -1241,7 +1376,7 @@
                             <p class="pj-sub">JSAI2026 / 松尾研究所×ソフトバンクロボティクス共同研究</p>
                         </a>
                     </li>
-                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="3 / 7">
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="3 / 8">
                         <a href="#pj-aichallenge">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/aichallenge.webp">
@@ -1251,7 +1386,7 @@
                             <p class="pj-sub">企業の部 予選4位・決勝7位（249チーム中）</p>
                         </a>
                     </li>
-                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="4 / 7">
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="4 / 8">
                         <a href="#pj-mibot">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/mibot.webp">
@@ -1261,7 +1396,7 @@
                             <p class="pj-sub">KGモーターズ / Autoware・AWSIM・Unity</p>
                         </a>
                     </li>
-                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="5 / 7">
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="5 / 8">
                         <a href="#pj-minipupper">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/minipupper.webp">
@@ -1271,24 +1406,34 @@
                             <p class="pj-sub">大阪大学 自主研究奨励事業2023 採択</p>
                         </a>
                     </li>
-                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="6 / 7">
-                        <a href="#pj-cupcon">
-                            <picture>
-                                <source type="image/webp" srcset="images/carousel/cupcon.webp">
-                                <img src="images/carousel/cupcon.jpg" alt="虫眼鏡型デバイスを握って覗き込む様子" width="960" height="720" loading="lazy" decoding="async">
-                            </picture>
-                            <p class="pj-title">CupCon ～Chase the Sense～</p>
-                            <p class="pj-sub">深度カメラとモーションセンサで遊ぶ記憶・追跡ゲーム</p>
-                        </a>
-                    </li>
-                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="7 / 7">
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="6 / 8">
                         <a href="#pj-yosakoi">
                             <picture>
                                 <source type="image/webp" srcset="images/carousel/yosakoi.webp">
-                                <img src="images/carousel/yosakoi.jpg" alt="拳を突き上げてよさこいを演舞する田原万丈" width="960" height="720" decoding="async">
+                                <img src="images/carousel/yosakoi.jpg" alt="拳を突き上げてよさこいを演舞する田原万丈" width="960" height="720" loading="lazy" decoding="async">
                             </picture>
                             <p class="pj-title">よさこい演舞「祭楽人」</p>
                             <p class="pj-sub">こいや祭り 優秀賞 / 広報・映像制作を統括</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="7 / 8">
+                        <a href="#pj-ucdavis">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/ucdavis.webp">
+                                <img src="images/carousel/ucdavis.jpg" alt="UC Davisのロゴの前で親指を立てる田原万丈" width="960" height="720" loading="lazy" decoding="async">
+                            </picture>
+                            <p class="pj-title">UC Davis 留学</p>
+                            <p class="pj-sub">Summer Challenge Program / Σグローバルリーダー賞</p>
+                        </a>
+                    </li>
+                    <li class="pj-slide" role="group" aria-roledescription="slide" aria-label="8 / 8">
+                        <a href="#pj-cupcon">
+                            <picture>
+                                <source type="image/webp" srcset="images/carousel/cupcon.webp">
+                                <img src="images/carousel/cupcon.jpg" alt="虫眼鏡型デバイスを握って覗き込む様子" width="960" height="720" decoding="async">
+                            </picture>
+                            <p class="pj-title">CupCon ～Chase the Sense～</p>
+                            <p class="pj-sub">深度カメラとモーションセンサで遊ぶ記憶・追跡ゲーム</p>
                         </a>
                     </li>
                 </ul>
@@ -1753,110 +1898,6 @@
             </div>
         </section>
 
-        <section id="pj-cupcon" class="project-section">
-            <div class="project">
-                <h2>CupCon ～Chase the Sense～</h2>
-                <h3>深度カメラとモーションセンサで操作する，カップシャッフルの記憶・追跡ゲーム</h3>
-                <div class="project-details">
-                    <div class="project-media">
-                        <h4>ゲームの進行</h4>
-                        <div class="screenshots"
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;">
-                            <figure style="margin: 0;">
-                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">1. 番号の提示
-                                </figcaption>
-                                <img loading="lazy" src="images/game/cupcon_step1_number.jpg" alt="机の上に並んだ番号"
-                                    style="width: 100%; max-width: 841px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
-                                <figcaption
-                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
-                                    番号を一定時間だけ見せる．</figcaption>
-                            </figure>
-                            <figure style="margin: 0;">
-                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">2.
-                                    カップによる被覆と入れ替え</figcaption>
-                                <img loading="lazy" src="images/game/cupcon_step2_shuffle.jpg" alt="カップが番号を覆って入れ替わる様子"
-                                    style="width: 100%; max-width: 840px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
-                                <figcaption
-                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
-                                    カップが番号を覆って入れ替わる．</figcaption>
-                            </figure>
-                        </div>
-
-                        <h4>ハンドサインによるアイテム操作</h4>
-                        <div class="screenshots"
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 20px;">
-                            <figure style="margin: 0;">
-                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">覗き込む動作の検出
-                                </figcaption>
-                                <img loading="lazy" src="images/game/cupcon_hand_fist.jpg" alt="虫眼鏡を持つ握り拳と，手の関節点の検出結果"
-                                    style="width: 100%; max-width: 630px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
-                                <figcaption
-                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
-                                    握り拳の間だけ透視を有効にする．</figcaption>
-                            </figure>
-                            <figure style="margin: 0;">
-                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">ピースサインの検出
-                                </figcaption>
-                                <img loading="lazy" src="images/game/cupcon_hand_peace.jpg" alt="ピースサインと手の関節点の検出結果"
-                                    style="width: 100%; max-width: 630px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
-                                <figcaption
-                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
-                                    カップを揺らすアイテムを発動する．</figcaption>
-                            </figure>
-                        </div>
-                        <p style="margin-bottom: 30px; text-wrap: pretty;">
-                            透視に割り当てたのは，<strong>虫眼鏡を握ったときにできる握り拳の形</strong>です．操作用のサインを新たに決めるのではなく，覗き込むときに手が自然に取る形をそのまま検出条件にしたため，プレイヤーがサインを覚える必要はありません．
-                        </p>
-
-                        <h4>発表スライド（全4ページ）</h4>
-                        <div class="pdf-embed">
-                            <iframe src="images/game/CupCon.pdf#view=FitH" loading="lazy" title="CupCon 発表スライド（PDF）"
-                                style="aspect-ratio: 16 / 10; min-height: 420px;"></iframe>
-                        </div>
-                        <div class="pdf-mobile">
-                            <a class="pdf-thumb" href="images/game/CupCon.pdf" target="_blank"
-                                rel="noopener noreferrer">
-                                <picture>
-                                    <source type="image/webp" srcset="images/game/CupCon_slide-800.webp">
-                                    <img src="images/game/CupCon_slide-800.jpg" alt="CupCon 発表スライドの1ページ目" width="800"
-                                        height="450" loading="lazy">
-                                </picture>
-                            </a>
-                        </div>
-                        <p style="margin-top: 10px;">
-                            <a class="btn-open" href="images/game/CupCon.pdf" target="_blank"
-                                rel="noopener noreferrer">スライドを開く（PDF・全4ページ）</a><br>
-                            <!-- TODO: GitHubの公開後に href を実際のリポジトリURLへ差し替える -->
-                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
-                                style="color: #0072ce;">ソースコード（GitHub・公開準備中）</a>
-                        </p>
-                    </div>
-
-                    <div class="project-explain" style="text-wrap: pretty;">
-                        <p><strong>制作背景</strong><br>研究室に配属されたのと同じ時期に，3Dプリンタの使い方を学ぶ機会として制作しました．犬型ロボット用に購入したAIカメラ，マイコン，3Dプリンタを一つにまとめ，センサとゲームと人間工学を組み合わせた作品を作りたいと考えたためです．どこまで直感に通じる操作にできるかを主題に置き，コントローラとアイテムの設計を繰り返し見直しました．
-                        </p>
-                        <p><strong>ゲーム概要</strong><br>カップシャッフルを，深度カメラとモーションセンサで遊ぶ形にしたゲームです．机に並んだ番号を記憶し，カップに覆われて入れ替わった後，番号の小さい順に当てていきます．正解した数に応じて得点が入り，記憶する番号の数で難度が変わります．
-                        </p>
-                        <p><strong>虫眼鏡によるカーソル操作</strong><br>画面の操作は虫眼鏡型のデバイスだけで行い，マウスもコントローラも使いません．内部に埋め込んだ<span
-                                style="white-space: nowrap;">M5StickC&nbsp;Plus</span>の<strong>角速度センサで傾きを取得し，画面上のカーソルを動かします．</strong>ボタンを押した時点の向きが基準になり，そこからの傾きの差で位置が決まります．押し直せば正面に戻ります．
-                        </p>
-                        <p><strong>虫眼鏡による透視</strong><br><strong
-                                style="color: #ff6b6b;">虫眼鏡で覗いた円の内側だけカップが透け，番号が見えます．</strong>透けるのはカップだけで，机や周囲のオブジェクトは普段どおり描画されます．カップを追えなくなったときの救済手段として用意したアイテムです．
-                        </p>
-                        <p>実装は描画のシェーダ側で行いました．虫眼鏡のレンズ部分に円形のマスクを置き，このマスクを通して見える範囲に限ってカップを透過させています．透過の判定を画面上の座標ではなく<strong>レンズの位置に持たせた</strong>ため，虫眼鏡を近づける，傾ける，横に滑らせるといった動作がそのまま見える範囲の変化になります．
-                        </p>
-                        <p><strong>振動によるヒント</strong><br>もう一方のアイテムは，カップを揺らして手がかりを与えるものです．<strong
-                                style="color: #ff6b6b;">覆われている番号が大きいカップほど，大きく揺れます．</strong>番号そのものは見えないため，大きい番号がどのあたりにあるかを絞り込む用途です．
-                        </p>
-                        <p><strong>使用した機材と開発環境</strong><br><span
-                                style="white-space: nowrap;">Unity&nbsp;2022.3.36.f1</span>で開発しました．手の検出には<span
-                                style="white-space: nowrap;">OAK-D-Lite</span>，虫眼鏡型のデバイスには<span
-                                style="white-space: nowrap;">M5StickC&nbsp;Plus</span>を用いています．</p>
-                        <p><strong>開発期間</strong><br>2025年4月～5月</p>
-                    </div>
-                </div>
-            </div>
-        </section>
         <section id="pj-yosakoi" class="project-section">
             <style>
                 .yosakoi-awards {
@@ -2030,6 +2071,325 @@
                 </div>
             </div>
         </section>
+
+        <section id="pj-ucdavis" class="project-section">
+            <div class="project">
+                <h2>留学：UC Davis Summer Challenge Program と Science of Coffee</h2>
+                <h3>2025年夏にUC Davisで5週間研修．帰国後もUC Davis教授の集中講義を受講し，Σグローバルリーダー賞を受賞</h3>
+
+                <ol class="ucd-timeline" aria-label="留学の流れ">
+                    <li>
+                        <picture>
+                            <source type="image/webp" srcset="images/ucdavis/tl_certificate.webp">
+                            <img src="images/ucdavis/tl_certificate.jpg" alt="UC Davisの修了証を手に笑う田原万丈" width="640" height="480" loading="lazy">
+                        </picture>
+                        <span class="ucd-step">
+                            <span class="ucd-when">2025年8月～9月</span>
+                            <span class="ucd-what">UC Davisで5週間の研修</span>
+                            <span class="ucd-note">科学技術英語のコース（English for Science and Technology）を修了．</span>
+                        </span>
+                    </li>
+                    <li>
+                        <picture>
+                            <source type="image/webp" srcset="images/ucdavis/tl_poster.webp">
+                            <img src="images/ucdavis/tl_poster.jpg" alt="自動運転に関するインタビュー結果をまとめた手描きのポスター" width="640" height="480" loading="lazy">
+                        </picture>
+                        <span class="ucd-step">
+                            <span class="ucd-when">研修中</span>
+                            <span class="ucd-what">自動運転の現地調査</span>
+                            <span class="ucd-note">現地の10人へのインタビュー結果を，手描きのポスターにまとめて発表．</span>
+                        </span>
+                    </li>
+                    <li>
+                        <picture>
+                            <source type="image/webp" srcset="images/ucdavis/tl_stanford.webp">
+                            <img src="images/ucdavis/tl_stanford.jpg" alt="Stanford大のGordon Wetzstein教授の研究室で，Virtual Boyを体験する田原万丈" width="640" height="480" loading="lazy">
+                        </picture>
+                        <span class="ucd-step">
+                            <span class="ucd-when">研修中</span>
+                            <span class="ucd-what">Stanford大の研究室を訪問</span>
+                            <span class="ucd-note">投影・ディスプレイ分野をリードするWetzstein教授の研究室を訪問し，研究について議論．</span>
+                        </span>
+                    </li>
+                    <li>
+                        <picture>
+                            <source type="image/webp" srcset="images/ucdavis/tl_coffee.webp">
+                            <img src="images/ucdavis/tl_coffee.jpg" alt="教科書「The Design of Coffee: An Engineering Approach」の表紙" width="640" height="480" loading="lazy">
+                        </picture>
+                        <span class="ucd-step">
+                            <span class="ucd-when">2025年秋～冬</span>
+                            <span class="ucd-what">Science of Coffeeを受講</span>
+                            <span class="ucd-note">UC Davisでも受けたKuhl教授の講義を，帰国後に阪大の集中講義で受講し，単位を取得．</span>
+                        </span>
+                    </li>
+                </ol>
+
+                <div class="project-details">
+                    <div class="project-media">
+                        <h4>自動運転の現地調査</h4>
+                        <div class="ucd-gallery" style="margin-bottom: 20px;">
+                            <figure class="ucd-wide">
+                                <picture>
+                                    <source type="image/webp"
+                                        srcset="images/ucdavis/friends-sm.webp 640w, images/ucdavis/friends-lg.webp 1280w"
+                                        sizes="(max-width: 900px) 90vw, 600px">
+                                    <img src="images/ucdavis/friends-lg.jpg"
+                                        srcset="images/ucdavis/friends-sm.jpg 640w, images/ucdavis/friends-lg.jpg 1280w"
+                                        sizes="(max-width: 900px) 90vw, 600px" alt="自動運転の現地調査でインタビューに協力してくれた人たちと田原万丈の写真のコラージュ" width="1280" height="960" loading="lazy">
+                                </picture>
+                                <figcaption><strong>インタビューに協力してくれた人たち</strong>自動運転の現地調査で，一人ひとりが自分の意見をじっくり語ってくれた（掲載許可済み）．</figcaption>
+                            </figure>
+                        </div>
+
+                        <h4>Stanford大 Gordon Wetzstein Lab</h4>
+                        <div class="screenshots" style="display: block;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/ucdavis/stanford_virtualboy-sm.webp 640w, images/ucdavis/stanford_virtualboy-lg.webp 1280w"
+                                    sizes="(max-width: 900px) 90vw, 600px">
+                                <img src="images/ucdavis/stanford_virtualboy-lg.jpg"
+                                    srcset="images/ucdavis/stanford_virtualboy-sm.jpg 640w, images/ucdavis/stanford_virtualboy-lg.jpg 1280w"
+                                    sizes="(max-width: 900px) 90vw, 600px" alt="Gordon Wetzstein教授の研究室で，任天堂のVirtual Boyを体験する田原万丈" width="1280" height="744" loading="lazy" style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                        </div>
+
+                        <h4>Science of Coffee</h4>
+                        <figure class="ucd-zoom" style="margin: 0;">
+                            <picture>
+                                <source type="image/webp"
+                                    srcset="images/ucdavis/coffee_brewing_control_chart-sm.webp 480w, images/ucdavis/coffee_brewing_control_chart-lg.webp 960w"
+                                    sizes="(max-width: 900px) 72vw, 336px">
+                                <img src="images/ucdavis/coffee_brewing_control_chart-lg.jpg"
+                                    srcset="images/ucdavis/coffee_brewing_control_chart-sm.jpg 480w, images/ucdavis/coffee_brewing_control_chart-lg.jpg 960w"
+                                    sizes="(max-width: 900px) 72vw, 336px"
+                                    alt="横軸を抽出収率，縦軸を濃度（TDS）とし，斜線で水と豆の比を示したコーヒー抽出の管理図．味がSour and Citrus，Bitter and Roasted，Sweet，Tea-like，Classic Standardの5領域に分かれている"
+                                    width="960" height="898" loading="lazy"
+                                    style="width: 100%; max-width: 336px; height: auto; display: block; margin: 0 auto;">
+                            </picture>
+                            <figcaption style="margin-top: 6px; font-size: 0.8rem; color: #666; text-align: center; text-wrap: pretty;">
+                                コーヒー抽出の管理図（Coffee Brewing Control Chart）．横軸が抽出収率，縦軸が濃度（TDS），斜線が水と豆の比．出典：<a href="#ucd-ref-4" style="text-decoration: none;">[4]</a>（講義資料より）
+                            </figcaption>
+                        </figure>
+
+                        <h4>現地での交流</h4>
+                        <div class="ucd-gallery">
+                            <figure>
+                                <picture>
+                                    <source type="image/webp"
+                                        srcset="images/ucdavis/cube_club-sm.webp 640w, images/ucdavis/cube_club-lg.webp 1280w"
+                                        sizes="(max-width: 900px) 45vw, 290px">
+                                    <img src="images/ucdavis/cube_club-lg.jpg"
+                                        srcset="images/ucdavis/cube_club-sm.jpg 640w, images/ucdavis/cube_club-lg.jpg 1280w"
+                                        sizes="(max-width: 900px) 45vw, 290px" alt="ルービックキューブを手にDavis Cube Clubの友人と笑う田原万丈" width="1280" height="960" loading="lazy">
+                                </picture>
+                                <figcaption><strong>Davis Cube Club の仲間と</strong>ルービックキューブをきっかけに，毎週集まって遊ぶ仲間ができた．</figcaption>
+                            </figure>
+                            <figure>
+                                <picture>
+                                    <source type="image/webp"
+                                        srcset="images/ucdavis/sacramento_couple-sm.webp 640w, images/ucdavis/sacramento_couple-lg.webp 1179w"
+                                        sizes="(max-width: 900px) 45vw, 290px">
+                                    <img src="images/ucdavis/sacramento_couple-lg.jpg"
+                                        srcset="images/ucdavis/sacramento_couple-sm.jpg 640w, images/ucdavis/sacramento_couple-lg.jpg 1179w"
+                                        sizes="(max-width: 900px) 45vw, 290px" alt="サクラメントで助けてくれた現地のカップルと田原万丈" width="1179" height="860" loading="lazy">
+                                </picture>
+                                <figcaption><strong>サクラメントで出会った二人</strong>困っていたところに声をかけ，親身に助けてくれた現地のカップル．人の温かさに触れた忘れられない出会い．</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <div class="project-explain" style="text-wrap: pretty;">
+                        <p>
+                            <strong>概要</strong><br>
+                            大阪大学の海外研修プログラム「2025 Summer Challenge Program A」で，米国カリフォルニア大学デービス校（UC Davis）に5週間滞在し，科学技術英語のコースを修了しました．現地では自動運転の調査と研究現場の訪問を行い，帰国後はUC Davis化学工学科のKuhl教授によるコーヒー科学の集中講義を受講しました．
+                        </p>
+                        <p>
+                            <strong>目的</strong><br>
+                            国際的な場で活躍するために，自分に足りないものを見つけるのが目的でした．UC Davisは日本で学ぶ機会の少ないコーヒー科学で知られ，趣味のコーヒーを科学として学べる点にも惹かれました．
+                        </p>
+                        <p>
+                            <strong>自動運転の現地調査</strong><br>
+                            日本の中だけでは見えない視点を得ることも，足りないものを探す目的の一つでした．日本で自動運転の車両実装に携わり，社会実装の難しさを知っていた私は，サンフランシスコでWaymoが当たり前に走る光景に驚きました．自動運転が日常にある人々はこの技術をどう受け止めているのか．それを知るため，<strong style="color: #ff6b6b; display: inline;">現地の10人に10問のインタビューを行い，1人あたり平均20分以上議論</strong>しました．
+                        </p>
+                        <p>
+                            日本でも，同様のインタビューをしたことがあります．そのときは「すごそう」という漠然とした感想が多く，自分の意見を持つ人はわずかでした．一方，米国では一人ひとりが明確な意見を持っていました．特に「法整備は普及の妨げではなく，安全性を高めて普及を後押しする」という考え方は新鮮でした．結果をまとめたポスターは，<strong style="color: #ff6b6b; display: inline;">UC Davisの教員4名全員から高い評価</strong>を受けました．
+                        </p>
+                        <p>
+                            <strong>Stanford大 Gordon Wetzstein Labの訪問</strong><br>
+                            私の研究と同じ投影・ディスプレイの分野をリードする，Gordon Wetzstein教授の研究室を訪問しました．同研究室は，ライトフィールド投影<a href="#ucd-ref-1" style="text-decoration: none;">[1]</a>やNeural Holography<a href="#ucd-ref-2" style="text-decoration: none;">[2]</a>，眼鏡型のホログラフィックVRディスプレイ<a href="#ucd-ref-3" style="text-decoration: none;">[3]</a>など，光学と計算を組み合わせた表示技術で知られています．高解像度フルカラーのホログラムディスプレイの試作機や，Virtual Boyのような初期のVR機器を体験し，<strong style="color: #ff6b6b; display: inline;">投影で質感を表現する自分の研究への意欲を強く刺激</strong>されました．
+                        </p>
+                        <p>
+                            <strong>Science of Coffee：UC Davisから阪大へ</strong><br>
+                            Tonya Kuhl教授は，UC Davis化学工学科でバイオ分野の化学工学を専門とする研究者で，UC Davisの人気講義「The Design of Coffee」を担当しています．研修中にこの講義を現地で受け，コーヒー研究所も見学しました．
+                        </p>
+                        <p>
+                            帰国後に大阪大学で受講した集中講義では，コーヒーの味を数値で捉える方法を学びました．抽出液の濃さ（TDS）と，豆から溶け出した成分の割合（抽出収率）を測ると，味は図のように「Sour &amp; Citrus」「Bitter &amp; Roasted」「Sweet」「Tea-like」「Classic Standard」の5つの領域に定量的に分けられます．さらに2つの値は，水と豆の比（Brew Ratio）と物質収支で結ばれているため，狙った味に向けて淹れ方を設計できます．この受講で単位と<strong style="color: #ff6b6b; display: inline;">Σグローバルリーダー賞</strong>を得ました．
+                        </p>
+                        <p>
+                            <strong>期間</strong><br>
+                            研修：2025年8月10日～9月14日（5週間）<br>
+                            集中講義「Science of Coffee」：2025年秋～冬
+                        </p>
+                        <p>
+                            <strong>受講科目</strong><br>
+                            Science of Coffee: Past, Present, and Future（Tonya Kuhl教授）<br>
+                            English for Science and Technology（Pronunciation，Hot Topics in STEM，Entrepreneurship，Research Project）
+                        </p>
+                    </div>
+
+                    <div class="project-explain project-explain-wide" style="text-wrap: pretty;">
+                        <p style="margin-bottom: 10px;"><strong>得られたこと</strong></p>
+                        <div class="box-grid">
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>諦めずに動けば道は開ける</strong><br>
+                                    授業だけでは，教科書どおりの英語しか身につかない．現地の生きた英語や価値観に触れるには，学生と日常を共にするのが一番だと考え，サークルへの参加を目標にしていました．しかし夏季は，ロボットや電気自動車のサークルが活動休止中でした．それでも探し続け，工学部棟の掲示板で見つけたのが，高校時代に熱中したルービックキューブのサークルです．「今は活動していない」という返事にも，仲間に入りたいと重ねて伝えると，メンバーの一人が急遽ミーティングを開いてくれました．以後は毎週集まり，帰国までに5人の仲間ができました．若者ならではの言い回しや距離の縮め方など，授業では得られない学びがあり，行動し続ければ道は開けると身をもって知りました．
+                                </p>
+                            </div>
+                            <div class="highlight-box">
+                                <p>
+                                    <strong>留学の目的から，国際会議の舞台へ</strong><br>
+                                    留学で得たものは，自信と課題の二つです．英語が完璧でなくても，熱意を持って伝えれば相手は真剣に耳を傾けてくれ，議論は深まっていく．自動運転の現地調査で1人と20分以上語り合えたとき，Cube Clubの仲間に迎え入れてもらえたとき，そう心から実感しました．言葉の壁を前にしても自分から飛び込んでいける積極性と，簡単には諦めない粘り強さ．それが自分の強みだと気づけたことが，何よりの自信です．一方で，ネイティブ同士の速い議論についていく力と，英語での表現の幅が足りないことも痛感しました．
+                                </p>
+                                <p>
+                                    帰国後は英語に触れる時間を増やして課題を補いながら，Stanfordで刺激を受けた投影による質感表現の研究を進めました．そして2026年3月に<a href="#awards">Σグローバルリーダー賞</a>を受賞し，1年後の<a href="#pj-siggraphasia">SIGGRAPH Asia 2026では，英語でのポスター発表</a>とStudent Volunteerを果たしました．
+                                </p>
+                            </div>
+                        </div>
+                        <p>
+                            <strong>謝辞</strong><br>
+                            本研修は，以下のご支援により実現しました．心より感謝申し上げます．<br>
+                            JASSO 海外留学支援制度（協定派遣）<br>
+                            大阪大学未来基金 グローバル化推進事業「海外研修プログラム助成金」（2025年度）<br>
+                            大阪大学大学院基礎工学研究科 短期留学・海外研修生（2025年度）<br>
+                            大阪大学 OUマスタープラン実現加速事業「ΣGlobal Labシステムの構築」
+                        </p>
+                        <p>
+                            <strong>リンク</strong><br>
+                            <a href="https://www.miraikikin.osaka-u.ac.jp/express_gratitude/message30" target="_blank"
+                                rel="noopener noreferrer">大阪大学未来基金：支援を受けた学生からの感謝のメッセージ（2025 Summer Challenge Program A）</a><br>
+                            <a href="https://www.osaka-u.ac.jp/en/international/action/uc_uceap_osaka_office/tokubetsu/intensive_courses"
+                                target="_blank" rel="noopener noreferrer">大阪大学：UC Davis Kuhl教授による集中講義「Science of Coffee」の案内</a><br>
+                            <a href="https://www.computationalimaging.org/" target="_blank"
+                                rel="noopener noreferrer">Stanford Computational Imaging Lab（Gordon Wetzstein教授）</a>
+                        </p>
+                        <p class="wm-refs">
+                            <strong>参考文献</strong><br>
+                            <span id="ucd-ref-1">[1] M. Hirsch, G. Wetzstein, and R. Raskar, "A Compressive Light Field Projection System," ACM Trans. Graph. (Proc. SIGGRAPH), vol. 33, no. 4, 2014.</span><br>
+                            <span id="ucd-ref-2">[2] Y. Peng, S. Choi, N. Padmanaban, and G. Wetzstein, "Neural Holography with Camera-in-the-loop Training," ACM Trans. Graph. (Proc. SIGGRAPH Asia), vol. 39, no. 6, 2020.</span><br>
+                            <span id="ucd-ref-3">[3] J. Kim, M. Gopakumar, S. Choi, Y. Peng, W. Lopes, and G. Wetzstein, "Holographic Glasses for Virtual Reality," Proc. ACM SIGGRAPH, 2022.</span><br>
+                            <span id="ucd-ref-4">[4] J.-X. Guinard, S. Frost, M. Batali, A. Cotter, L. X. Lim, and W. D. Ristenpart, "A new Coffee Brewing Control Chart relating sensory properties and consumer liking to brew strength, extraction yield, and brew ratio," Journal of Food Science, vol. 88, no. 5, pp. 2168–2177, 2023, <a href="https://doi.org/10.1111/1750-3841.16531" target="_blank" rel="noopener noreferrer">doi:10.1111/1750-3841.16531</a>.</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pj-cupcon" class="project-section">
+            <div class="project">
+                <h2>CupCon ～Chase the Sense～</h2>
+                <h3>深度カメラとモーションセンサで操作する，カップシャッフルの記憶・追跡ゲーム</h3>
+                <div class="project-details">
+                    <div class="project-media">
+                        <h4>ゲームの進行</h4>
+                        <div class="screenshots"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                            <figure style="margin: 0;">
+                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">1. 番号の提示
+                                </figcaption>
+                                <img loading="lazy" src="images/game/cupcon_step1_number.jpg" alt="机の上に並んだ番号"
+                                    style="width: 100%; max-width: 841px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
+                                <figcaption
+                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
+                                    番号を一定時間だけ見せる．</figcaption>
+                            </figure>
+                            <figure style="margin: 0;">
+                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">2.
+                                    カップによる被覆と入れ替え</figcaption>
+                                <img loading="lazy" src="images/game/cupcon_step2_shuffle.jpg" alt="カップが番号を覆って入れ替わる様子"
+                                    style="width: 100%; max-width: 840px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
+                                <figcaption
+                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
+                                    カップが番号を覆って入れ替わる．</figcaption>
+                            </figure>
+                        </div>
+
+                        <h4>ハンドサインによるアイテム操作</h4>
+                        <div class="screenshots"
+                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 20px;">
+                            <figure style="margin: 0;">
+                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">覗き込む動作の検出
+                                </figcaption>
+                                <img loading="lazy" src="images/game/cupcon_hand_fist.jpg" alt="虫眼鏡を持つ握り拳と，手の関節点の検出結果"
+                                    style="width: 100%; max-width: 630px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
+                                <figcaption
+                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
+                                    握り拳の間だけ透視を有効にする．</figcaption>
+                            </figure>
+                            <figure style="margin: 0;">
+                                <figcaption style="color: #f0b429; font-weight: bold; margin-bottom: 8px;">ピースサインの検出
+                                </figcaption>
+                                <img loading="lazy" src="images/game/cupcon_hand_peace.jpg" alt="ピースサインと手の関節点の検出結果"
+                                    style="width: 100%; max-width: 630px; height: auto; display: block; border: 1px solid #3e3e42; border-radius: 6px;">
+                                <figcaption
+                                    style="color: #a0a0a6; font-size: 0.9em; margin-top: 8px; text-wrap: pretty;">
+                                    カップを揺らすアイテムを発動する．</figcaption>
+                            </figure>
+                        </div>
+                        <p style="margin-bottom: 30px; text-wrap: pretty;">
+                            透視に割り当てたのは，<strong>虫眼鏡を握ったときにできる握り拳の形</strong>です．操作用のサインを新たに決めるのではなく，覗き込むときに手が自然に取る形をそのまま検出条件にしたため，プレイヤーがサインを覚える必要はありません．
+                        </p>
+
+                        <h4>発表スライド（全4ページ）</h4>
+                        <div class="pdf-embed">
+                            <iframe src="images/game/CupCon.pdf#view=FitH" loading="lazy" title="CupCon 発表スライド（PDF）"
+                                style="aspect-ratio: 16 / 10; min-height: 420px;"></iframe>
+                        </div>
+                        <div class="pdf-mobile">
+                            <a class="pdf-thumb" href="images/game/CupCon.pdf" target="_blank"
+                                rel="noopener noreferrer">
+                                <picture>
+                                    <source type="image/webp" srcset="images/game/CupCon_slide-800.webp">
+                                    <img src="images/game/CupCon_slide-800.jpg" alt="CupCon 発表スライドの1ページ目" width="800"
+                                        height="450" loading="lazy">
+                                </picture>
+                            </a>
+                        </div>
+                        <p style="margin-top: 10px;">
+                            <a class="btn-open" href="images/game/CupCon.pdf" target="_blank"
+                                rel="noopener noreferrer">スライドを開く（PDF・全4ページ）</a><br>
+                            <!-- TODO: GitHubの公開後に href を実際のリポジトリURLへ差し替える -->
+                            <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                                style="color: #0072ce;">ソースコード（GitHub・公開準備中）</a>
+                        </p>
+                    </div>
+
+                    <div class="project-explain" style="text-wrap: pretty;">
+                        <p><strong>制作背景</strong><br>研究室に配属されたのと同じ時期に，3Dプリンタの使い方を学ぶ機会として制作しました．犬型ロボット用に購入したAIカメラ，マイコン，3Dプリンタを一つにまとめ，センサとゲームと人間工学を組み合わせた作品を作りたいと考えたためです．どこまで直感に通じる操作にできるかを主題に置き，コントローラとアイテムの設計を繰り返し見直しました．
+                        </p>
+                        <p><strong>ゲーム概要</strong><br>カップシャッフルを，深度カメラとモーションセンサで遊ぶ形にしたゲームです．机に並んだ番号を記憶し，カップに覆われて入れ替わった後，番号の小さい順に当てていきます．正解した数に応じて得点が入り，記憶する番号の数で難度が変わります．
+                        </p>
+                        <p><strong>虫眼鏡によるカーソル操作</strong><br>画面の操作は虫眼鏡型のデバイスだけで行い，マウスもコントローラも使いません．内部に埋め込んだ<span
+                                style="white-space: nowrap;">M5StickC&nbsp;Plus</span>の<strong>角速度センサで傾きを取得し，画面上のカーソルを動かします．</strong>ボタンを押した時点の向きが基準になり，そこからの傾きの差で位置が決まります．押し直せば正面に戻ります．
+                        </p>
+                        <p><strong>虫眼鏡による透視</strong><br><strong
+                                style="color: #ff6b6b;">虫眼鏡で覗いた円の内側だけカップが透け，番号が見えます．</strong>透けるのはカップだけで，机や周囲のオブジェクトは普段どおり描画されます．カップを追えなくなったときの救済手段として用意したアイテムです．
+                        </p>
+                        <p>実装は描画のシェーダ側で行いました．虫眼鏡のレンズ部分に円形のマスクを置き，このマスクを通して見える範囲に限ってカップを透過させています．透過の判定を画面上の座標ではなく<strong>レンズの位置に持たせた</strong>ため，虫眼鏡を近づける，傾ける，横に滑らせるといった動作がそのまま見える範囲の変化になります．
+                        </p>
+                        <p><strong>振動によるヒント</strong><br>もう一方のアイテムは，カップを揺らして手がかりを与えるものです．<strong
+                                style="color: #ff6b6b;">覆われている番号が大きいカップほど，大きく揺れます．</strong>番号そのものは見えないため，大きい番号がどのあたりにあるかを絞り込む用途です．
+                        </p>
+                        <p><strong>使用した機材と開発環境</strong><br><span
+                                style="white-space: nowrap;">Unity&nbsp;2022.3.36.f1</span>で開発しました．手の検出には<span
+                                style="white-space: nowrap;">OAK-D-Lite</span>，虫眼鏡型のデバイスには<span
+                                style="white-space: nowrap;">M5StickC&nbsp;Plus</span>を用いています．</p>
+                        <p><strong>開発期間</strong><br>2025年4月～5月</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
 
         <hr>
 
